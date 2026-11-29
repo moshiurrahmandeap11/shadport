@@ -72,64 +72,69 @@ export default function WorkProcess() {
 
   // Horizontal scroll animation
   useEffect(() => {
-    if (!sliderRef.current || !sectionRef.current) return;
+    if (!sliderRef.current || !containerRef.current || !sectionRef.current) return;
 
     const slider = sliderRef.current;
-    const cards = slider.querySelectorAll<HTMLElement>(".process-card");
-    const totalWidth = cards.length * window.innerWidth;
 
     const ctx = gsap.context(() => {
-      // Create horizontal scroll animation
-      gsap.to(slider, {
-        x: -(totalWidth - window.innerWidth),
-        duration: 1,
+      const cards = slider.querySelectorAll<HTMLElement>(".process-card");
+
+      const tween = gsap.to(slider, {
+        x: () => -(slider.scrollWidth - window.innerWidth),
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: () => `+=${(cards.length - 1) * 100}%`,
-          scrub: 1.5,
+          end: () => `+=${Math.max(slider.scrollWidth - window.innerWidth, window.innerHeight)}`,
+          scrub: 0.5,
           pin: containerRef.current,
           anticipatePin: 1,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            const newIndex = Math.round(progress * (cards.length - 1));
-            const clampedIndex = Math.min(
-              Math.max(newIndex, 0),
-              cards.length - 1
-            );
-            setActiveIndex(clampedIndex);
+          invalidateOnRefresh: true,
+          refreshPriority: 10,
+          onUpdate: () => {
+            const viewportCenter = window.innerWidth / 2;
+            let closestIndex = 0;
+            let closestDist = Infinity;
+
+            cards.forEach((card, idx) => {
+              const rect = card.getBoundingClientRect();
+              const cardCenter = rect.left + rect.width / 2;
+              const dist = Math.abs(cardCenter - viewportCenter);
+              if (dist < closestDist) {
+                closestDist = dist;
+                closestIndex = idx;
+              }
+            });
+
+            setActiveIndex(closestIndex);
           },
         },
       });
 
-      // Animate cards opacity and scale based on active index
-      cards.forEach((card, index) => {
-        // Create a scroll trigger for each card
-        ScrollTrigger.create({
-          trigger: card,
-          start: "left center",
-          end: "right center",
-          onUpdate: (self) => {
-            const progress = self.progress;
-            // Update active index based on card visibility
-            if (progress > 0.3 && progress < 0.7) {
-              setActiveIndex(index);
-            }
-          },
-        });
-      });
+      scrollTriggerRef.current = tween.scrollTrigger ?? null;
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      scrollTriggerRef.current = null;
+      ctx.revert();
+    };
   }, []);
 
+  const handleStepClick = (index: number) => {
+    const st = scrollTriggerRef.current;
+    if (!st) return;
+    const targetY = st.start + (st.end - st.start) * (index / (processes.length - 1));
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
   return (
-    <section ref={sectionRef} id="workprocess" className="relative bg-background overflow-hidden">
+    <section ref={sectionRef} id="workprocess" className="relative bg-background overflow-x-clip">
       {/* Section Title */}
       <div
         ref={titleRef}
-        className="text-center pt-20 sm:pt-28 lg:pt-36 pb-12 px-4 relative z-10"
+        className="text-center pt-20 sm:pt-28 lg:pt-32 pb-8 px-4 relative z-10"
       >
         <span className="inline-block text-sm sm:text-base font-medium text-foreground/50 uppercase tracking-widest mb-4">
           How I Work
