@@ -8,6 +8,7 @@ import { useContacts } from "@/lib/hooks";
 import {
   LayoutDashboard,
   FileText,
+  FolderKanban,
   Mail,
   LogOut,
   Menu,
@@ -20,6 +21,7 @@ import {
 const navItems = [
   { label: "Overview", href: "/admin/moshiur", icon: LayoutDashboard, exact: true },
   { label: "Blogs", href: "/admin/moshiur/blogs", icon: FileText, exact: false },
+  { label: "Projects", href: "/admin/moshiur/projects", icon: FolderKanban, exact: false },
   { label: "Contacts", href: "/admin/moshiur/contacts", icon: Mail, exact: false },
 ];
 
