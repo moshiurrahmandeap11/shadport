@@ -250,6 +250,51 @@ export default function NewBlogPage() {
               </span>
             </label>
           </div>
+
+          {/* Documents / Files */}
+          <div className="bg-[#0d1322] border border-white/[0.07] rounded-2xl p-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-white">Documents / Files</h3>
+              {docFiles.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setDocFiles([])}
+                  className="text-xs text-gray-400 hover:text-red-400 inline-flex items-center gap-1"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  Clear
+                </button>
+              )}
+            </div>
+
+            {docFiles.length > 0 && (
+              <ul className="space-y-1 text-xs text-gray-300">
+                {docFiles.map((f, i) => (
+                  <li key={i} className="truncate">• {f.name}</li>
+                ))}
+              </ul>
+            )}
+
+            <input
+              type="file"
+              multiple
+              accept=".pdf,.doc,.docx,.txt,.md,.csv,.zip,.xls,.xlsx,.ppt,.pptx"
+              onChange={(e) => setDocFiles(Array.from(e.target.files || []))}
+              className="hidden"
+              id="blog-files"
+            />
+            <label
+              htmlFor="blog-files"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#070b14] border border-white/[0.08] border-dashed cursor-pointer hover:border-[#f97316] transition-colors"
+            >
+              <FileText className="w-4 h-4 text-gray-400 shrink-0" />
+              <span className="text-xs text-gray-300 truncate">
+                {docFiles.length > 0
+                  ? `${docFiles.length} file(s) selected`
+                  : "Upload PDF, DOCX, ZIP..."}
+              </span>
+            </label>
+          </div>
         </div>
       </div>
     </form>
