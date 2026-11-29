@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Blog, formatDate, estimateReadTime } from "@/lib/blogs";
-import { ArrowLeft, Calendar, Clock, Eye, Share2, ArrowRight } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Eye, Share2, ArrowRight, FileDown } from "lucide-react";
 import toast from "react-hot-toast";
 import ReadingProgress from "./ReadingProgress";
 
@@ -139,6 +139,36 @@ export default function BlogContent({ blog, relatedBlogs = [] }: BlogContentProp
               className="prose prose-base sm:prose-lg dark:prose-invert max-w-none blog-content rich-text-content"
               dangerouslySetInnerHTML={{ __html: blog.content }}
             />
+
+            {/* Attached Documents / Files */}
+            {blog.files && blog.files.length > 0 && (
+              <div className="mt-10 pt-6 border-t border-foreground/10">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-foreground mb-3">
+                  Attachments & Resources
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {blog.files.map((file, idx) => (
+                    <a
+                      key={file.publicId || idx}
+                      href={file.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-foreground/10 bg-foreground/[0.02] hover:border-[#f97316]/50 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground truncate">
+                          {file.name}
+                        </p>
+                        <p className="text-[11px] text-foreground/50">
+                          {(file.size / 1024).toFixed(1)} KB
+                        </p>
+                      </div>
+                      <FileDown className="w-4 h-4 text-[#f97316] shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </article>
 
           {/* Right Suggestion Sidebar */}
