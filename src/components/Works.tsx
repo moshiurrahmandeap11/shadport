@@ -176,33 +176,37 @@ export default function Works() {
         <div className="h-px bg-foreground/10 w-full mt-6" />
       </div>
 
-      {/* Stacking Project Cards - max-w-7xl centered */}
-      <div ref={cardsContainerRef} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        {projects.map((project, index) => {
-          const bgColor = projectColors[index % projectColors.length];
-          const isReversed = index % 2 === 1;
+      {/* Stacking Project Cards - Deck of Cards */}
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pb-12 sm:pb-16">
+        <div
+          ref={cardsContainerRef}
+          className="relative w-full min-h-[660px] sm:min-h-[680px] lg:min-h-[600px]"
+        >
+          {projects.map((project, index) => {
+            const bgColor = projectColors[index % projectColors.length];
+            const isReversed = index % 2 === 1;
 
-          return (
-            <div
-              key={project.slug}
-              className="project-card relative w-full mb-[-60px] sm:mb-[-80px] lg:mb-[-100px]"
-              style={{ zIndex: index + 1 }}
-            >
+            return (
+              <div
+                key={project.slug}
+                className="project-card absolute inset-x-0 top-0 w-full"
+                style={{ zIndex: projects.length - index }}
+              >
               <Link
                 href={`/projects/${project.slug}`}
                 className="block w-full group"
               >
                 <div
-                  className="w-full rounded-2xl sm:rounded-3xl lg:rounded-[32px] overflow-hidden transition-all duration-500 hover:shadow-2xl"
+                  className="w-full rounded-2xl sm:rounded-3xl lg:rounded-[36px] overflow-hidden transition-all duration-500 hover:shadow-2xl lg:h-[600px]"
                   style={{ backgroundColor: bgColor }}
                 >
                   <div
-                    className={`flex flex-col ${
+                    className={`flex flex-col h-full ${
                       isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
                     } lg:items-stretch`}
                   >
                     {/* Content Side */}
-                    <div className="flex-1 p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-between min-h-[280px] sm:min-h-[320px] lg:min-h-[420px]">
+                    <div className="flex-1 p-8 sm:p-12 lg:p-16 flex flex-col justify-between min-h-[340px] sm:min-h-[380px] lg:h-full">
                       {/* Top: Category */}
                       <div>
                         <span className="text-[10px] sm:text-xs font-semibold text-white/60 uppercase tracking-widest">
@@ -290,9 +294,10 @@ export default function Works() {
                   </div>
                 </div>
               </Link>
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
