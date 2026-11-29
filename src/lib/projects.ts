@@ -11,6 +11,14 @@ export interface ProjectThumbnail {
   mediaType: string;
 }
 
+export interface ProjectDocAsset {
+  name: string;
+  url: string;
+  publicId: string;
+  mimeType: string;
+  size: number;
+}
+
 export interface Project {
   _id?: string;
   id?: number;
