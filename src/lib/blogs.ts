@@ -12,6 +12,14 @@ export interface Media {
   mediaType: string;
 }
 
+export interface DocAsset {
+  name: string;
+  url: string;
+  publicId: string;
+  mimeType: string;
+  size: number;
+}
+
 export interface Blog {
   _id: string;
   title: string;
