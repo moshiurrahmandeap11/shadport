@@ -85,8 +85,8 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Back Navigation */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-foreground/5">
+      {/* Back Navigation (placed below floating global Navbar to prevent overlap) */}
+      <div className="pt-24 sm:pt-28 border-b border-foreground/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link
             href="/#works"
@@ -104,7 +104,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
       </div>
 
       {/* Hero Section */}
-      <div ref={heroRef} className="pt-24 pb-12 sm:pt-32 sm:pb-16">
+      <div ref={heroRef} className="pt-10 pb-12 sm:pt-14 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-item">
             <span className="text-xs font-semibold text-foreground/50 uppercase tracking-widest">
