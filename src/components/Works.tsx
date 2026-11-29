@@ -266,13 +266,13 @@ export default function Works() {
                     </div>
 
                     {/* Image Side - Device Mockup Style */}
-                    <div className="flex-1 relative min-h-[260px] sm:min-h-[320px] lg:min-h-[420px] p-5 sm:p-6 lg:p-8 xl:p-10 flex items-center justify-center">
-                      <div className="relative w-full max-w-[480px] aspect-[4/3]">
+                    <div className="flex-1 relative min-h-[320px] sm:min-h-[380px] lg:h-full p-6 sm:p-10 lg:p-14 flex items-center justify-center">
+                      <div className="relative w-full max-w-[660px] aspect-[4/3]">
                         {/* Device frame / laptop mockup */}
                         <div className="absolute inset-0 rounded-lg sm:rounded-xl overflow-hidden bg-white shadow-2xl">
-                          {project.screenshots[0] && (
+                          {(project.thumbnail?.url || project.screenshots[0]) && (
                             <Image
-                              src={project.screenshots[0]}
+                              src={project.thumbnail?.url || project.screenshots[0]}
                               alt={project.title}
                               fill
                               className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
