@@ -4,7 +4,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Save, ImageIcon, Video, X } from "lucide-react";
+import { ArrowLeft, Save, ImageIcon, Video, FileText, X } from "lucide-react";
 import toast from "react-hot-toast";
 import QuillEditor, { QuillEditorRef } from "@/components/editor/QuillEditor";
 import { useBlog, useUpdateBlog } from "@/lib/blogs";
@@ -28,6 +28,8 @@ export default function EditBlogPage() {
   const [thumbnail, setThumbnail] = useState<File | null>(null);
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
   const [media, setMedia] = useState<File | null>(null);
+  const [docFiles, setDocFiles] = useState<File[]>([]);
+  const [existingDocs, setExistingDocs] = useState<{ name: string; url: string }[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export default function EditBlogPage() {
       setEditorContent(blog.content);
       setExistingThumbnail(blog.thumbnail?.url || null);
       setExistingMedia(blog.media?.url || null);
+      setExistingDocs(blog.files || []);
     }
   }, [data]);
 
@@ -87,6 +90,7 @@ export default function EditBlogPage() {
       formData.append("content", content);
       if (thumbnail) formData.append("thumbnail", thumbnail);
       if (media) formData.append("media", media);
+      docFiles.forEach((f) => formData.append("files", f));
 
       await updateMutation.mutateAsync({ id, formData });
 
