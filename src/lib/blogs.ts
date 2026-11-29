@@ -28,6 +28,7 @@ export interface Blog {
   description: string;
   thumbnail: Thumbnail;
   media: Media | null;
+  files?: DocAsset[];
   views?: number;
   likes?: number;
   readTime?: number;
