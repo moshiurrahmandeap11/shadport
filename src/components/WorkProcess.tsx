@@ -40,22 +40,23 @@ export default function WorkProcess() {
   const titleRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Title animation
+  // Title reveal
   useEffect(() => {
     if (!titleRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         titleRef.current,
-        { y: 60, opacity: 0 },
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.7,
           ease: "power3.out",
           scrollTrigger: {
             trigger: titleRef.current,
