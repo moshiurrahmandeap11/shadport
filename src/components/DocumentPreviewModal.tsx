@@ -161,6 +161,7 @@ export default function DocumentPreviewModal({
       {file && (
         <motion.div
           key="doc-preview-backdrop"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -231,7 +232,8 @@ export default function DocumentPreviewModal({
 
             {/* Modal Body */}
             <div
-                  className="flex-1 min-h-0 overflow-y-auto overscroll-contain slim-scrollbar p-4 sm:p-6"
+              data-lenis-prevent
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain slim-scrollbar p-4 sm:p-6"
             >
               {loading && (
                 <div className="flex flex-col items-center justify-center py-20 gap-3 text-foreground/60">
