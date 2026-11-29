@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { staticProjects } from "@/lib/projects";
+import { fetchProjectBySlug, staticProjects } from "@/lib/projects";
 import ProjectDetailClient from "./ProjectDetailClient";
 import { notFound } from "next/navigation";
 
@@ -19,7 +19,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
-  const project = staticProjects.find((p) => p.slug === slug);
+  let project = staticProjects.find((p) => p.slug === slug);
+  try {
+    const res = await fetchProjectBySlug(slug);
+    if (res?.data) {
+      project = res.data;
+    }
+  } catch {
+    // Fallback to staticProjects
+  }
 
   if (!project) {
     return {
