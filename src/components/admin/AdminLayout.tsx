@@ -38,6 +38,15 @@ function getPageMeta(pathname: string): { title: string; subtitle: string } {
   if (pathname.startsWith("/admin/moshiur/blogs")) {
     return { title: "Blogs", subtitle: "Manage all published articles" };
   }
+  if (pathname === "/admin/moshiur/projects/new") {
+    return { title: "New Project", subtitle: "Add a new portfolio project" };
+  }
+  if (pathname.startsWith("/admin/moshiur/projects/edit/")) {
+    return { title: "Edit Project", subtitle: "Update project details and media" };
+  }
+  if (pathname.startsWith("/admin/moshiur/projects")) {
+    return { title: "Projects", subtitle: "Manage your portfolio projects" };
+  }
   if (pathname.startsWith("/admin/moshiur/contacts")) {
     return { title: "Contacts", subtitle: "Messages from portfolio visitors" };
   }
