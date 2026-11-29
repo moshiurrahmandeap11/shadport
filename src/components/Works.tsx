@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
-import { staticProjects } from "@/lib/projects";
+import { staticProjects, useProjects } from "@/lib/projects";
 import { GitBranch, ExternalLink, ArrowUpRight } from "lucide-react";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -30,7 +30,8 @@ export default function Works() {
   const cardsContainerRef = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
 
-  const projects = staticProjects;
+  const { data: projectsData } = useProjects();
+  const projects = projectsData?.data?.length ? projectsData.data : staticProjects;
 
   useEffect(() => {
     if (!hydrated || !titleRef.current) return;
