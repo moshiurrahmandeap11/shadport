@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Plus, ImageIcon, Video, X } from "lucide-react";
+import { ArrowLeft, Plus, ImageIcon, Video, FileText, X } from "lucide-react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import QuillEditor, { QuillEditorRef } from "@/components/editor/QuillEditor";
@@ -21,6 +21,7 @@ export default function NewBlogPage() {
   const [thumbnail, setThumbnail] = useState<File | null>(null);
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
   const [media, setMedia] = useState<File | null>(null);
+  const [docFiles, setDocFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -61,6 +62,7 @@ export default function NewBlogPage() {
       data.append("content", content);
       if (thumbnail) data.append("thumbnail", thumbnail);
       if (media) data.append("media", media);
+      docFiles.forEach((f) => data.append("files", f));
 
       await createMutation.mutateAsync(data);
 
