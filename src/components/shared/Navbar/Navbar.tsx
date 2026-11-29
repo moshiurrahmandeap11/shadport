@@ -1,9 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Phone } from "lucide-react";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <>
       {/* ── Sticky Item 1: Top-Left Brand Logo (Floating independently, NO background bar, NO blur) ── */}

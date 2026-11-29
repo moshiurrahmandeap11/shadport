@@ -109,16 +109,13 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   let relatedBlogs: Blog[] = [];
 
   try {
-    const response = await fetchBlogById(id);
-    blog = response.data;
-
-    try {
-      const allBlogsResponse = await fetchBlogs(1);
-      relatedBlogs = allBlogsResponse.data
-        .filter((b) => b._id !== id)
-        .slice(0, 3);
-    } catch {
-      relatedBlogs = [];
+    const [blogRes, allBlogsRes] = await Promise.all([
+      fetchBlogById(id),
+      fetchBlogs(1).catch(() => null),
+    ]);
+    blog = blogRes.data;
+    if (allBlogsRes?.data) {
+      relatedBlogs = allBlogsRes.data.filter((b) => b._id !== id).slice(0, 6);
     }
   } catch {
     notFound();

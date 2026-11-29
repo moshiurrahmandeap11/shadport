@@ -1,32 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [isFirstRender, setIsFirstRender] = useState(true);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => setIsFirstRender(false));
-    return () => cancelAnimationFrame(id);
-  }, []);
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (pathname?.startsWith("/admin") || !wrapperRef.current) return;
 
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={pathname}
-        initial={isFirstRender ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{
-          duration: 0.25,
-          ease: [0.25, 0.46, 0.45, 0.94],
-        }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
+    // Subtle opacity-only fade without transform (preserves position: sticky and avoids flash)
+    const el = wrapperRef.current;
+    el.animate(
+      [{ opacity: 0.85 }, { opacity: 1 }],
+      { duration: 150, easing: "ease-out" }
+    );
+  }, [pathname]);
+
+  return <div ref={wrapperRef}>{children}</div>;
 }

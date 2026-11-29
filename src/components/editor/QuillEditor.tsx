@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, forwardRef, useImperativeHandle } from "react";
-
-// Import Quill CSS
 import "quill/dist/quill.snow.css";
 
 interface QuillInstance {
   root: HTMLElement;
   on: (event: string, callback: () => void) => void;
 }
-type QuillType = QuillInstance | null;
 
 export interface QuillEditorRef {
   getContent: () => string;
@@ -22,16 +19,31 @@ interface QuillEditorProps {
   onChange?: (content: string) => void;
 }
 
+const TOOLBAR_OPTIONS = [
+  [{ header: [1, 2, 3, 4, false] }],
+  ["bold", "italic", "underline", "strike"],
+  [{ color: [] }, { background: [] }],
+  [{ list: "ordered" }, { list: "bullet" }],
+  [{ align: [] }],
+  ["blockquote", "code-block"],
+  ["link", "image", "video"],
+  ["clean"],
+];
+
 const QuillEditor = forwardRef<QuillEditorRef, QuillEditorProps>(
   ({ defaultValue = "", placeholder = "Write something...", onChange }, ref) => {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const quillRef = useRef<QuillType>(null);
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    const quillRef = useRef<QuillInstance | null>(null);
+    const onChangeRef = useRef(onChange);
+    const appliedInitialRef = useRef(false);
     const [isReady, setIsReady] = useState(false);
 
+    useEffect(() => {
+      onChangeRef.current = onChange;
+    }, [onChange]);
+
     useImperativeHandle(ref, () => ({
-      getContent: () => {
-        return quillRef.current ? quillRef.current.root.innerHTML : "";
-      },
+      getContent: () => (quillRef.current ? quillRef.current.root.innerHTML : ""),
       setContent: (content: string) => {
         if (quillRef.current) {
           quillRef.current.root.innerHTML = content;
@@ -40,48 +52,41 @@ const QuillEditor = forwardRef<QuillEditorRef, QuillEditorProps>(
     }));
 
     useEffect(() => {
-      let quillInstance: QuillType | null = null;
+      let cancelled = false;
+      const wrapper = wrapperRef.current;
 
       const initQuill = async () => {
-        if (!containerRef.current) return;
+        if (!wrapper) return;
 
         const Quill = (await import("quill")).default;
+        if (cancelled || !wrapper) return;
 
-        const toolbarOptions = [
-          [{ header: [1, 2, 3, 4, 5, 6, false] }],
-          [{ font: [] }],
-          [{ size: ["small", false, "large", "huge"] }],
-          ["bold", "italic", "underline", "strike"],
-          [{ color: [] }, { background: [] }],
-          [{ script: "sub" }, { script: "super" }],
-          [{ list: "ordered" }, { list: "bullet" }],
-          [{ indent: "-1" }, { indent: "+1" }],
-          [{ align: [] }],
-          [{ direction: "rtl" }],
-          ["blockquote", "code-block"],
-          ["link", "image", "video"],
-          ["clean"],
-        ];
+        wrapper.innerHTML = "";
+        const editorEl = document.createElement("div");
+        wrapper.appendChild(editorEl);
 
-        quillInstance = new Quill(containerRef.current, {
+        const quill = new Quill(editorEl, {
           theme: "snow",
           placeholder,
           modules: {
-            toolbar: toolbarOptions,
+            toolbar: TOOLBAR_OPTIONS,
           },
-        });
+        }) as unknown as QuillInstance;
 
-        quillRef.current = quillInstance;
-
-        // Set initial content
-        if (defaultValue) {
-          quillInstance.root.innerHTML = defaultValue;
+        if (cancelled) {
+          wrapper.innerHTML = "";
+          return;
         }
 
-        // Listen for changes
-        quillInstance.on("text-change", () => {
-          const html = quillInstance?.root?.innerHTML ?? "";
-          onChange?.(html);
+        quillRef.current = quill;
+
+        if (defaultValue) {
+          quill.root.innerHTML = defaultValue;
+          appliedInitialRef.current = true;
+        }
+
+        quill.on("text-change", () => {
+          onChangeRef.current?.(quill.root.innerHTML ?? "");
         });
 
         setIsReady(true);
@@ -90,25 +95,34 @@ const QuillEditor = forwardRef<QuillEditorRef, QuillEditorProps>(
       initQuill();
 
       return () => {
-        if (quillInstance) {
-          quillInstance = null;
+        cancelled = true;
+        quillRef.current = null;
+        appliedInitialRef.current = false;
+        if (wrapper) {
+          wrapper.innerHTML = "";
         }
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
+    // Apply async defaultValue (e.g. on Edit page after API fetch)
+    useEffect(() => {
+      if (isReady && quillRef.current && defaultValue && !appliedInitialRef.current) {
+        quillRef.current.root.innerHTML = defaultValue;
+        appliedInitialRef.current = true;
+      }
+    }, [defaultValue, isReady]);
+
     return (
       <div className="quill-editor-wrapper">
         {!isReady && (
-          <div className="flex items-center justify-center h-12 bg-[#0a0f1e] border border-[#1f2937] rounded-t-xl">
-            <div className="w-5 h-5 border-2 border-[#f97316] border-t-transparent rounded-full animate-spin" />
-            <span className="text-gray-400 text-sm ml-2">Loading editor...</span>
+          <div className="flex items-center justify-center h-64 bg-[#070b14] border border-white/[0.08] rounded-xl text-gray-400 text-sm">
+            Loading editor...
           </div>
         )}
         <div
-          ref={containerRef}
-          className={`${!isReady ? "opacity-0 h-0 overflow-hidden" : "opacity-100"} transition-opacity`}
-          style={{ minHeight: isReady ? "300px" : "0px" }}
+          ref={wrapperRef}
+          className={!isReady ? "hidden" : ""}
         />
       </div>
     );

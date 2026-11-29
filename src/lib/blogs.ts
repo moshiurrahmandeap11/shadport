@@ -20,6 +20,9 @@ export interface Blog {
   description: string;
   thumbnail: Thumbnail;
   media: Media | null;
+  views?: number;
+  likes?: number;
+  readTime?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -52,7 +55,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/
  */
 
 export async function fetchBlogs(page = 1): Promise<BlogsResponse> {
-  const res = await fetch(`${API_BASE}/blogs?page=${page}`, {
+  const res = await fetch(`${API_BASE}/blogs?page=${page}&summary=true`, {
     next: { revalidate: 60 },
   });
   if (!res.ok) throw new Error("Failed to fetch blogs");
@@ -164,9 +167,11 @@ export function formatDate(dateString: string): string {
   });
 }
 
-export function estimateReadTime(content: string): number {
+export function estimateReadTime(content: string, precomputed?: number): number {
+  if (precomputed && precomputed > 0) return precomputed;
   const wordsPerMinute = 200;
-  const text = content.replace(/<[^>]*>/g, "");
+  const text = content.replace(/<[^>]*>/g, "").trim();
+  if (!text) return 1;
   const wordCount = text.split(/\s+/).length;
-  return Math.ceil(wordCount / wordsPerMinute);
+  return Math.max(1, Math.ceil(wordCount / wordsPerMinute));
 }
