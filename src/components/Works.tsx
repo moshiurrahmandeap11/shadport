@@ -58,35 +58,87 @@ export default function Works() {
   useEffect(() => {
     if (!hydrated || !cardsContainerRef.current || !projects.length) return;
 
-    const cards = cardsContainerRef.current.querySelectorAll(".project-card");
+    const container = cardsContainerRef.current;
+    const cards = Array.from(container.querySelectorAll<HTMLElement>(".project-card"));
+    if (cards.length < 2) return;
+
+    const MAX_VISIBLE_STACK = 3;
+    const Y_OFFSET = 64;
+    const SCALE_STEP = 0.04;
 
     const ctx = gsap.context(() => {
-      cards.forEach((card, index) => {
-        const isLast = index === cards.length - 1;
-
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 12%",
-          end: isLast ? "bottom bottom" : "bottom 12%",
-          pin: true,
-          pinSpacing: false,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            if (progress > 0.25) {
-              const scale = 1 - (progress - 0.25) * 0.15;
-              const opacity = 1 - (progress - 0.25) * 1.3;
-              const yPercent = (progress - 0.25) * -25;
-              gsap.set(card, {
-                scale: Math.max(scale, 0.85),
-                opacity: Math.max(opacity, 0),
-                yPercent: Math.max(yPercent, -25),
-              });
-            } else {
-              gsap.set(card, { scale: 1, opacity: 1, yPercent: 0 });
-            }
-          },
+      // Initial deck positions: Card 0 on top, next 3 cards peeking underneath
+      cards.forEach((card, i) => {
+        const slot = Math.min(i, MAX_VISIBLE_STACK);
+        gsap.set(card, {
+          y: slot * Y_OFFSET,
+          scale: 1 - slot * SCALE_STEP,
+          opacity: i <= MAX_VISIBLE_STACK ? 1 : 0,
+          transformOrigin: "center top",
+          pointerEvents: i === 0 ? "auto" : "none",
         });
       });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container,
+          start: "top 10%",
+          end: () => `+=${(cards.length - 1) * 560}`,
+          scrub: 0.7,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      for (let k = 0; k < cards.length - 1; k++) {
+        const label = `step-${k}`;
+        tl.addLabel(label);
+
+        // First: slide active card k up with a subtle curve (stay solid, no ghosting)
+        tl.to(
+          cards[k],
+          {
+            yPercent: -145,
+            xPercent: k % 2 === 0 ? -3 : 3,
+            rotate: k % 2 === 0 ? -3.5 : 3.5,
+            scale: 0.92,
+            pointerEvents: "none",
+            duration: 0.65,
+            ease: "power2.in",
+          },
+          label
+        );
+        tl.to(
+          cards[k],
+          {
+            opacity: 0,
+            duration: 0.12,
+          },
+          `${label}+=0.55`
+        );
+
+        // Then: step remaining cards forward into focus
+        for (let j = k + 1; j < cards.length; j++) {
+          const nextSlot = j - (k + 1);
+          const clampedSlot = Math.min(nextSlot, MAX_VISIBLE_STACK);
+          tl.to(
+            cards[j],
+            {
+              y: clampedSlot * Y_OFFSET,
+              scale: 1 - clampedSlot * SCALE_STEP,
+              opacity: nextSlot <= MAX_VISIBLE_STACK ? 1 : 0,
+              pointerEvents: nextSlot === 0 ? "auto" : "none",
+              duration: 0.65,
+              ease: "power2.out",
+            },
+            `${label}+=0.35`
+          );
+        }
+      }
+
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
     }, sectionRef);
 
     return () => ctx.revert();
