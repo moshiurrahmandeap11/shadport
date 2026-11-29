@@ -144,103 +144,86 @@ export default function WorkProcess() {
         </h2>
       </div>
 
-      {/* Horizontal Slider Container */}
-      <div ref={containerRef} className="relative h-screen w-full">
+      {/* Pinned Horizontal Slider Container */}
+      <div ref={containerRef} className="relative h-screen w-full overflow-hidden">
         <div
           ref={sliderRef}
-          className="flex h-screen items-center"
-          style={{ width: `${processes.length * 100}vw` }}
+          className="flex h-screen items-center gap-8 sm:gap-12 lg:gap-16 pl-20 sm:pl-28 lg:pl-36 pr-12 sm:pr-20 lg:pr-28 w-max"
         >
-          {processes.map((process, index) => (
-            <div
-              key={process.num}
-              className="process-card relative flex-shrink-0 w-screen h-screen flex items-center justify-center px-8 sm:px-16 lg:px-24"
-            >
-              <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16 max-w-6xl mx-auto w-full">
-                {/* Content */}
-                <div className="flex-1 text-center lg:text-left">
-                  <motion.span
-                    className="block text-6xl sm:text-7xl lg:text-8xl font-black mb-6"
-                    animate={{
-                      color: index === activeIndex
-                        ? (isDark ? "rgba(255,255,255,1)" : "rgba(0,0,0,1)")
-                        : (isDark ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.15)"),
-                      scale: index === activeIndex ? 1 : 0.8,
-                    }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                  >
-                    {process.num}
-                  </motion.span>
-                  <motion.h3
-                    className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 uppercase tracking-tight"
-                    animate={{
-                      opacity: index === activeIndex ? 1 : 0.3,
-                      x: index === activeIndex ? 0 : -20,
-                    }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                  >
-                    {process.title}
-                  </motion.h3>
-                  <motion.p
-                    className="text-sm sm:text-base text-foreground/60 max-w-md mx-auto lg:mx-0 leading-relaxed uppercase tracking-wide"
-                    animate={{
-                      opacity: index === activeIndex ? 1 : 0.2,
-                      x: index === activeIndex ? 0 : -15,
-                    }}
-                    transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-                  >
-                    {process.desc}
-                  </motion.p>
-                </div>
+          {processes.map((process, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <div
+                key={process.num}
+                className="process-card relative flex-shrink-0 w-[86vw] sm:w-[80vw] lg:w-[68vw] max-w-5xl h-screen flex items-center justify-center pb-14"
+              >
+                <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12 w-full">
+                  {/* Content */}
+                  <div className="flex-1 text-center lg:text-left">
+                    <span
+                      className={`block text-5xl sm:text-7xl lg:text-8xl font-black mb-4 sm:mb-6 transition-colors duration-300 ${
+                        isActive ? "text-foreground" : "text-foreground/15"
+                      }`}
+                    >
+                      {process.num}
+                    </span>
+                    <h3
+                      className={`text-2xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 sm:mb-6 uppercase tracking-tight transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-30"
+                      }`}
+                    >
+                      {process.title}
+                    </h3>
+                    <p
+                      className={`text-xs sm:text-base text-foreground/60 max-w-md mx-auto lg:mx-0 leading-relaxed uppercase tracking-wide transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-25"
+                      }`}
+                    >
+                      {process.desc}
+                    </p>
+                  </div>
 
-                {/* Image */}
-                <motion.div
-                  className="relative w-full max-w-sm lg:max-w-md xl:max-w-lg aspect-[3/4] rounded-2xl overflow-hidden"
-                  animate={{
-                    scale: index === activeIndex ? 1 : 0.85,
-                    opacity: index === activeIndex ? 1 : 0.3,
-                    rotateY: index === activeIndex ? 0 : -10,
-                  }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                >
-                  <Image
-                    src={process.image}
-                    alt={process.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 80vw, (max-width: 1024px) 50vw, 400px"
-                  />
-                  {/* Gradient overlay for better visibility */}
-                  <div className={`absolute inset-0 bg-gradient-to-t ${isDark ? 'from-black/30' : 'from-white/20'} via-transparent to-transparent`} />
-                </motion.div>
+                  {/* Image */}
+                  <div
+                    className={`relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-[16/10] sm:aspect-[4/3] lg:aspect-[3/4] max-h-[38vh] lg:max-h-[65vh] rounded-2xl overflow-hidden transition-opacity duration-300 ${
+                      isActive ? "opacity-100" : "opacity-40"
+                    }`}
+                  >
+                    <Image
+                      src={process.image}
+                      alt={process.title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 80vw, (max-width: 1024px) 50vw, 420px"
+                    />
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t ${
+                        isDark ? "from-black/30" : "from-white/15"
+                      } via-transparent to-transparent`}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
+            );
+          })}
+        </div>
+
+        {/* Pinned Progress Indicator */}
+        <div className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 z-20">
+          {processes.map((proc, index) => (
+            <button
+              key={proc.num}
+              type="button"
+              aria-label={`Go to step ${proc.num}: ${proc.title}`}
+              onClick={() => handleStepClick(index)}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                index === activeIndex
+                  ? "w-12 bg-foreground"
+                  : "w-4 bg-foreground/20 hover:bg-foreground/40"
+              }`}
+            />
           ))}
         </div>
-      </div>
-
-      {/* Progress Indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-3 z-20">
-        {processes.map((_, index) => (
-          <button
-            key={index}
-            className={`h-1 rounded-full transition-all duration-500 ${
-              index === activeIndex ? "w-12 bg-foreground" : "w-4 bg-foreground/20"
-            }`}
-            onClick={() => {
-              const slider = sliderRef.current;
-              if (slider) {
-                const cardWidth = window.innerWidth;
-                gsap.to(slider, {
-                  x: -index * cardWidth,
-                  duration: 0.8,
-                  ease: "power2.inOut",
-                });
-                setActiveIndex(index);
-              }
-            }}
-          />
-        ))}
       </div>
     </section>
   );
