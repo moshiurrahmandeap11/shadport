@@ -107,7 +107,15 @@ interface ProjectDetailPageProps {
 export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { slug } = await params;
 
-  const project = staticProjects.find((p) => p.slug === slug);
+  let project = staticProjects.find((p) => p.slug === slug);
+  try {
+    const res = await fetchProjectBySlug(slug);
+    if (res?.data) {
+      project = res.data;
+    }
+  } catch {
+    // Fallback to staticProjects
+  }
 
   if (!project) {
     notFound();
