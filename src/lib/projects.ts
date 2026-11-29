@@ -33,6 +33,8 @@ export interface Project {
   links: ProjectLink[];
   screenshots: string[];
   thumbnail: ProjectThumbnail | null;
+  video?: ProjectThumbnail | null;
+  files?: ProjectDocAsset[];
   order: number;
   createdAt?: string;
   updatedAt?: string;
