@@ -198,7 +198,7 @@ export default function BlogContent({ blog, relatedBlogs = [] }: BlogContentProp
                     return (
                       <Link
                         key={item._id}
-                        href={`/blogs/${item._id}`}
+                        href={`/blogs/${item.slug || item._id}`}
                         className="group py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5"
                       >
                         <div className="relative w-20 h-14 rounded-lg overflow-hidden bg-foreground/5 shrink-0 border border-foreground/10">

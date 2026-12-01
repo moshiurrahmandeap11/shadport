@@ -117,7 +117,7 @@ export default async function BlogsPage() {
               "@type": "BlogPosting",
               headline: blog.title,
               description: blog.description,
-              url: `https://moshiur.pro/blogs/${blog._id}`,
+              url: `https://moshiur.pro/blogs/${blog.slug || blog._id}`,
               image: blog.thumbnail?.url || "https://moshiur.pro/og_image.png",
               datePublished: blog.createdAt,
               dateModified: blog.updatedAt,

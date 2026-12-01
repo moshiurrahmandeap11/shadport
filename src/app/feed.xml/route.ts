@@ -1,12 +1,11 @@
-import { fetchBlogs } from "@/lib/blogs";
+import { fetchAllBlogsForSeo } from "@/lib/blogs";
 
 export async function GET() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moshiur.pro";
 
-  let blogs: { _id: string; title: string; description: string; createdAt: string }[] = [];
+  let blogs: { _id: string; slug?: string | null; title: string; description: string; createdAt: string }[] = [];
   try {
-    const response = await fetchBlogs(1);
-    blogs = response.data;
+    blogs = await fetchAllBlogsForSeo();
   } catch {
     // Fallback to empty feed if API is unavailable
   }
@@ -16,7 +15,7 @@ export async function GET() {
   <channel>
     <title>Moshiur Rahman DEAP - Full Stack Developer Blog</title>
     <link>${siteUrl}</link>
-    <description>Web development insights, MERN Stack tutorials, React.js tips, and Next.js guides from Moshiur Rahman DEAP - Best developer in Bangladesh.</description>
+    <description>Web development insights, MERN Stack tutorials, React.js tips, and Next.js guides from Moshiur Rahman DEAP.</description>
     <language>en-US</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />
@@ -26,16 +25,17 @@ export async function GET() {
       <link>${siteUrl}</link>
     </image>
     ${blogs
-      .map(
-        (blog) => `
+      .map((blog) => {
+        const pathSlug = blog.slug || blog._id;
+        return `
     <item>
       <title>${escapeXml(blog.title)}</title>
-      <link>${siteUrl}/blogs/${blog._id}</link>
-      <guid>${siteUrl}/blogs/${blog._id}</guid>
+      <link>${siteUrl}/blogs/${pathSlug}</link>
+      <guid>${siteUrl}/blogs/${pathSlug}</guid>
       <description>${escapeXml(blog.description)}</description>
       <pubDate>${new Date(blog.createdAt).toUTCString()}</pubDate>
-    </item>`
-      )
+    </item>`;
+      })
       .join("")}
   </channel>
 </rss>`;

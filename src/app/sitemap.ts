@@ -1,7 +1,7 @@
-import { staticProjects } from "@/lib/projects";
-import { fetchBlogs } from "@/lib/blogs";
+import { fetchProjects, staticProjects } from "@/lib/projects";
+import { fetchAllBlogsForSeo } from "@/lib/blogs";
 
-const BASE_URL = "https://moshiur.pro";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://moshiur.pro";
 
 export default async function sitemap() {
   const routes = [
@@ -31,26 +31,34 @@ export default async function sitemap() {
     },
   ];
 
-  // Project routes
-  const projectRoutes = staticProjects.map((project) => ({
+  // Project routes (live API with static fallback)
+  let projects = staticProjects;
+  try {
+    const res = await fetchProjects();
+    if (res?.data?.length) {
+      projects = res.data;
+    }
+  } catch {
+    // Fallback to staticProjects
+  }
+
+  const projectRoutes = projects.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}`,
-    lastModified: new Date(),
+    lastModified: project.updatedAt ? new Date(project.updatedAt) : new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
 
-  // Blog routes
+  // All Blog routes (all pages, using SEO slug when available)
   let blogRoutes: { url: string; lastModified: Date; changeFrequency: "weekly"; priority: number }[] = [];
   try {
-    const blogsResponse = await fetchBlogs(1);
-    if (blogsResponse.success) {
-      blogRoutes = blogsResponse.data.map((blog) => ({
-        url: `${BASE_URL}/blogs/${blog._id}`,
-        lastModified: new Date(blog.updatedAt),
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      }));
-    }
+    const blogs = await fetchAllBlogsForSeo();
+    blogRoutes = blogs.map((blog) => ({
+      url: `${BASE_URL}/blogs/${blog.slug || blog._id}`,
+      lastModified: new Date(blog.updatedAt),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    }));
   } catch {
     // If fetching fails, return without blog routes
   }

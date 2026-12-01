@@ -108,15 +108,15 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://moshiur.pro",
   },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "your-google-verification-code",
-  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   category: "technology",
   classification: "Web Development Portfolio",
-  other: {
-    "msvalidate.01": "your-bing-verification-code",
-    "p:domain_verify": "your-pinterest-verification-code",
-  },
 };
 
 export default function RootLayout({
@@ -131,7 +131,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <link rel="canonical" href="https://moshiur.pro" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

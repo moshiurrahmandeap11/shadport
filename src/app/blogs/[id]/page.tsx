@@ -1,21 +1,23 @@
-import { fetchBlogs, fetchBlogById, Blog } from "@/lib/blogs";
+import { fetchAllBlogsForSeo, fetchBlogs, fetchBlogById, Blog, estimateReadTime } from "@/lib/blogs";
 import BlogContent from "@/components/BlogContent";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://moshiur.pro";
 
 // Generate static params for all blogs at build time
 export async function generateStaticParams() {
   try {
-    const response = await fetchBlogs(1);
-    return response.data.map((blog) => ({
-      id: blog._id,
+    const blogs = await fetchAllBlogsForSeo();
+    return blogs.map((blog) => ({
+      id: blog.slug || blog._id,
     }));
   } catch {
     return [];
   }
 }
 
-// Generate dynamic metadata for each blog
+// Generate dynamic metadata for each blog (layout.tsx adds "| Moshiur Rahman DEAP")
 export async function generateMetadata({
   params,
 }: {
@@ -26,52 +28,36 @@ export async function generateMetadata({
   try {
     const response = await fetchBlogById(id);
     const blog = response.data;
+    const canonicalSlug = blog.slug || blog._id;
+    const url = `${SITE_URL}/blogs/${canonicalSlug}`;
 
-    const title = `${blog.title} | Moshiur Rahman DEAP - Full Stack Developer Blog`;
+    const plainText = blog.content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const rawDescription = blog.description?.trim() || plainText;
     const description =
-      blog.description ||
-      `Read ${blog.title} by Moshiur Rahman DEAP, best full stack developer in Bangladesh. MERN Stack, React.js, Next.js insights and tutorials.`;
-    const url = `https://moshiur.pro/blogs/${id}`;
+      rawDescription.length > 160
+        ? `${rawDescription.slice(0, 157).trimEnd()}...`
+        : rawDescription;
+
+    const ogImage = blog.thumbnail?.url || `${SITE_URL}/blogs/${canonicalSlug}/opengraph-image`;
 
     return {
-      title,
+      title: blog.title,
       description,
-      keywords: [
-        "moshiur rahman",
-        "moshiur rahman deap",
-        "web development",
-        "mern stack",
-        "react js",
-        "next js",
-        "node js",
-        "javascript",
-        "typescript",
-        "full stack developer",
-        "best developer bangladesh",
-        blog.title.toLowerCase(),
-        "developer tutorial",
-        "coding blog",
-        "web development tutorial",
-        "bangladesh developer blog",
-      ],
-      authors: [
-        { name: blog.author },
-        { name: "Moshiur Rahman DEAP" },
-      ],
+      authors: [{ name: blog.author, url: SITE_URL }],
       creator: blog.author,
       publisher: "Moshiur Rahman DEAP",
       openGraph: {
-        title,
+        title: blog.title,
         description,
         url,
         type: "article",
         publishedTime: blog.createdAt,
         modifiedTime: blog.updatedAt,
         authors: [blog.author],
-        siteName: "Moshiur Rahman DEAP - Full Stack Developer",
+        siteName: "Moshiur Rahman DEAP",
         images: [
           {
-            url: blog.thumbnail?.url || "/og_image.png",
+            url: ogImage,
             width: 1200,
             height: 630,
             alt: blog.title,
@@ -81,19 +67,29 @@ export async function generateMetadata({
       twitter: {
         card: "summary_large_image",
         site: "@moshiurrahman",
-        title,
+        title: blog.title,
         description,
-        images: [blog.thumbnail?.url || "/og_image.png"],
+        images: [ogImage],
         creator: "@moshiurrahman",
       },
       alternates: {
         canonical: url,
       },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
     };
   } catch {
     return {
-      title: "Blog Post | Moshiur Rahman DEAP",
-      description: "Read this blog post by Moshiur Rahman DEAP, best full stack developer in Bangladesh.",
+      title: "Blog Post",
+      description: "Read technical articles by Moshiur Rahman DEAP.",
     };
   }
 }
@@ -105,7 +101,7 @@ interface BlogDetailPageProps {
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { id } = await params;
 
-  let blog;
+  let blog: Blog;
   let relatedBlogs: Blog[] = [];
 
   try {
@@ -114,57 +110,91 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       fetchBlogs(1).catch(() => null),
     ]);
     blog = blogRes.data;
-    if (allBlogsRes?.data) {
-      relatedBlogs = allBlogsRes.data.filter((b) => b._id !== id).slice(0, 6);
+
+    // 308/301 redirect raw ID URLs to clean SEO slug URLs
+    if (blog.slug && id !== blog.slug) {
+      permanentRedirect(`/blogs/${blog.slug}`);
     }
-  } catch {
+
+    if (allBlogsRes?.data) {
+      relatedBlogs = allBlogsRes.data.filter((b) => b._id !== blog._id).slice(0, 6);
+    }
+  } catch (err) {
+    // Re-throw Next.js redirect errors
+    if (err && typeof err === "object" && "digest" in err) {
+      throw err;
+    }
     notFound();
   }
 
+  const canonicalSlug = blog.slug || blog._id;
+  const articleUrl = `${SITE_URL}/blogs/${canonicalSlug}`;
+  const plainText = blog.content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
+  const readTime = estimateReadTime(blog.content, blog.readTime);
+
   const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "@id": `https://moshiur.pro/blogs/${id}#blogpost`,
-      headline: blog.title,
-      description: blog.description,
-      image: {
-        "@type": "ImageObject",
-        url: blog.thumbnail?.url || "https://moshiur.pro/og_image.png",
-        width: 1200,
-        height: 630,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${articleUrl}#blogpost`,
+        headline: blog.title,
+        description: blog.description || plainText.slice(0, 160),
+        image: {
+          "@type": "ImageObject",
+          url: blog.thumbnail?.url || `${SITE_URL}/og_image.png`,
+          width: 1200,
+          height: 630,
+        },
+        url: articleUrl,
+        datePublished: blog.createdAt,
+        dateModified: blog.updatedAt,
+        wordCount,
+        timeRequired: `PT${readTime}M`,
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: blog.author,
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: "Moshiur Rahman DEAP",
+          url: SITE_URL,
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": articleUrl,
+        },
+        inLanguage: "en-US",
       },
-      url: `https://moshiur.pro/blogs/${id}`,
-      datePublished: blog.createdAt,
-      dateModified: blog.updatedAt,
-      author: {
-        "@type": "Person",
-        "@id": "https://moshiur.pro/#person",
-        name: blog.author,
-        url: "https://moshiur.pro",
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blogs",
+            item: `${SITE_URL}/blogs`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: blog.title,
+            item: articleUrl,
+          },
+        ],
       },
-      publisher: {
-        "@type": "Person",
-        "@id": "https://moshiur.pro/#person",
-        name: "Moshiur Rahman DEAP",
-        url: "https://moshiur.pro",
-      },
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": `https://moshiur.pro/blogs/${id}`,
-      },
-      articleSection: "Web Development",
-      inLanguage: "en-US",
-      keywords: [
-        "moshiur rahman",
-        "moshiur rahman deap",
-        "web development",
-        "mern stack",
-        "react js",
-        "next js",
-        "full stack developer",
-        "bangladesh developer",
-      ],
-    };
+    ],
+  };
 
   return (
     <>

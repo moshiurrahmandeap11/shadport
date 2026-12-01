@@ -11,10 +11,11 @@ interface BlogCardProps {
 
 export default function BlogCard({ blog }: BlogCardProps) {
   const readTime = estimateReadTime(blog.content, blog.readTime);
+  const href = `/blogs/${blog.slug || blog._id}`;
 
   return (
     <article className="h-full">
-      <Link href={`/blogs/${blog._id}`} className="group block h-full">
+      <Link href={href} className="group block h-full">
         <div className="h-full rounded-xl border border-foreground/10 bg-foreground/[0.02] overflow-hidden transition-colors duration-200 hover:border-foreground/25 flex flex-col">
           {/* Thumbnail */}
           <div className="relative aspect-[16/10] overflow-hidden bg-foreground/5">

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export interface Thumbnail {
@@ -23,6 +24,7 @@ export interface DocAsset {
 export interface Blog {
   _id: string;
   title: string;
+  slug?: string | null;
   content: string;
   author: string;
   description: string;
@@ -63,21 +65,32 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/
  * and TanStack Query client-side data fetching.
  */
 
-export async function fetchBlogs(page = 1): Promise<BlogsResponse> {
-  const res = await fetch(`${API_BASE}/blogs?page=${page}&summary=true`, {
+export async function fetchBlogs(page = 1, limit = 10): Promise<BlogsResponse> {
+  const res = await fetch(`${API_BASE}/blogs?page=${page}&limit=${limit}&summary=true`, {
     next: { revalidate: 60 },
   });
   if (!res.ok) throw new Error("Failed to fetch blogs");
   return res.json();
 }
 
-export async function fetchBlogById(id: string): Promise<BlogResponse> {
-  const res = await fetch(`${API_BASE}/blogs/${id}`, {
+export async function fetchAllBlogsForSeo(): Promise<Blog[]> {
+  const first = await fetchBlogs(1, 50);
+  const all = [...first.data];
+  const totalPages = first.pagination?.totalPages ?? 1;
+  for (let p = 2; p <= totalPages; p++) {
+    const next = await fetchBlogs(p, 50);
+    all.push(...next.data);
+  }
+  return all;
+}
+
+export const fetchBlogById = cache(async (idOrSlug: string): Promise<BlogResponse> => {
+  const res = await fetch(`${API_BASE}/blogs/${idOrSlug}`, {
     next: { revalidate: 60 },
   });
   if (!res.ok) throw new Error("Failed to fetch blog");
   return res.json();
-}
+});
 
 // ── TanStack Query hooks ──────────────────────────────────────────────────
 
