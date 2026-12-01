@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
@@ -10,20 +13,42 @@ import {
   Smile,
   FileText,
   Mail,
-  Phone,
   X,
   Star,
   CheckCircle2,
   Sun,
   Moon,
+  ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa6";
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api";
+const FALLBACK_AVATAR =
+  "https://res.cloudinary.com/ddolcsrkj/image/upload/v1778869166/blogs/jh7vu4hmayx5j9gfmt9m.jpg";
 
 export default function HeroBanner() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
   const { resolvedTheme, setTheme } = useTheme();
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  const { data: profileData } = useQuery({
+    queryKey: ["profile"],
+    queryFn: async () => {
+      const res = await fetch(`${API_BASE}/profile`);
+      if (!res.ok) return null;
+      return res.json();
+    },
+    staleTime: 1000 * 60 * 10,
+  });
+
+  const avatarUrl = "/images/moshiur-portrait.jpg";
+  const resumeUrl =
+    profileData?.data?.resume?.url ||
+    process.env.NEXT_PUBLIC_RESUME_URL ||
+    "/resume.pdf";
 
   // Liquid scroll spring physics for the right vertical line
   const { scrollYProgress } = useScroll();
@@ -114,7 +139,7 @@ export default function HeroBanner() {
   ];
 
   const menuSubLinks = [
-    { title: "DOWNLOAD RESUME (PDF)", href: process.env.NEXT_PUBLIC_RESUME_URL || "/resume.pdf", isDownload: true },
+    { title: "DOWNLOAD RESUME (PDF)", href: resumeUrl, isDownload: true },
     { title: "CLIENT TESTIMONIALS", href: "#testimonials" },
     { title: "FREQUENTLY ASKED (FAQ)", href: "/faq" },
     { title: "ADMIN CMS", href: "/admin/moshiur" },
@@ -202,10 +227,10 @@ export default function HeroBanner() {
         </div>
       </div>
 
-      {/* ── Sticky Item 4: Bottom-Right Live Time & Location (NO pulse dot, clean typography) ── */}
-      <div className="fixed bottom-6 right-6 md:right-10 lg:right-12 z-30 pointer-events-none select-none">
+      {/* ── Sticky Item 4: Bottom-Right Live Time & Location (offset left of chat widget) ── */}
+      <div className="fixed bottom-6 right-20 sm:right-24 z-30 pointer-events-none select-none">
         <div className="flex items-center text-xs sm:text-sm font-medium text-foreground/70 tracking-tight whitespace-nowrap">
-          <span>Dhaka, Bangladesh</span>
+          <span>Dhaka, BD</span>
           {currentTime && (
             <span className="font-bold text-foreground ml-1.5">
               {currentTime}
@@ -214,97 +239,133 @@ export default function HeroBanner() {
         </div>
       </div>
 
-      {/* ── Hero Center Stage (Brand Appart Typography & Layout) ── */}
+      {/* ── Hero Split Stage (Asymmetric Editorial Layout) ── */}
       <section
         id="home"
-        className="relative min-h-screen flex flex-col justify-center items-center bg-background text-foreground transition-colors duration-500 overflow-hidden px-4 sm:px-6 lg:px-12 select-none pt-12 pb-16"
+        className="relative min-h-screen flex items-center bg-background text-foreground transition-colors duration-300 overflow-hidden px-5 sm:px-8 md:pl-24 md:pr-20 lg:pl-28 lg:pr-24 pt-24 pb-20"
       >
-        <div className="relative z-20 flex-1 flex flex-col items-center justify-center text-center max-w-5xl mx-auto py-10 lg:py-16">
-          
-          {/* Giant Headline with Orange Badge */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.2rem] font-black tracking-tight leading-[1.0] text-foreground"
-          >
-            <span>The full-stack</span>
-            <span className="inline-flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 md:w-18 md:h-18 lg:w-20 lg:h-20 rounded-full border-2 sm:border-3 border-[#FF5C00] text-[#FF5C00] mx-2 sm:mx-3 align-middle transition-transform duration-300 hover:rotate-45 shadow-lg shadow-[#FF5C00]/20">
-              <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black leading-none">
-                ©
-              </span>
-            </span>
-            <br className="hidden sm:inline" />
-            <span>developer for top-tier</span>
-            <br />
-            <span className="text-foreground">products</span>
-          </motion.h1>
-
-          {/* Credibility / Platform Badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="flex flex-wrap items-center justify-center gap-5 sm:gap-9 my-8 sm:my-10 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground/50"
-          >
-            <span className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-              Fiverr
-            </span>
-            <span className="hover:text-foreground transition-colors">
-              LinkedIn Verified
-            </span>
-            <span className="hover:text-foreground transition-colors">
-              50+ Projects Delivered
-            </span>
-            <span className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-              AI & LLM INtegration
-            </span>
-          </motion.div>
-
-          {/* Sub-headline Text */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="text-base sm:text-lg lg:text-xl font-normal text-foreground/75 max-w-2xl mx-auto leading-relaxed px-4"
-          >
-            Helping funded startups, founders, and companies ship iconic digital brands,
-            scalable architectures, and conversion-ready web applications.
-          </motion.p>
-
-          {/* Central CTA: "BOOK AN INTRO CALL" (Square, Zero Scale, Text-to-Call-Icon Animation) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mt-8 sm:mt-10 flex items-center justify-center"
-          >
-            <a
-              href={process.env.NEXT_PUBLIC_BOOKING_URL || "#contact"}
-              target={process.env.NEXT_PUBLIC_BOOKING_URL ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="group relative h-12 sm:h-13 px-7 sm:px-8 rounded-none bg-foreground text-background overflow-hidden inline-flex items-center justify-center transition-colors duration-200 cursor-pointer shadow-xl select-none"
+        <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Editorial Headline + Dual CTA + Trust Strip */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            {/* Tight 3-Line Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+              className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-black tracking-tight leading-[1.03] text-foreground"
             >
-              {/* Default Content: Text + Call Icon (No avatar image) */}
-              <div className="flex items-center gap-2.5 transition-all duration-300 ease-out group-hover:-translate-y-12 group-hover:opacity-0">
-                <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-background whitespace-nowrap">
-                  BOOK AN INTRO CALL
-                </span>
-                <Phone className="w-4 h-4 text-background shrink-0" />
+              Building fast,
+              <br />
+              scalable web products
+              <br />
+              <span className="text-foreground/55 underline decoration-2 underline-offset-8">
+                that ship.
+              </span>
+            </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+              className="mt-5 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed"
+            >
+              Full-stack engineer specializing in Next.js, TypeScript, Node.js &amp;
+              PostgreSQL—helping startups and founders launch reliable,
+              conversion-ready applications.
+            </motion.p>
+
+            {/* Dual CTA Row */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
+            >
+              <a
+                href="#works"
+                onClick={(e) => handleDockClick(e, "#works", false)}
+                className="inline-flex items-center gap-2.5 h-12 px-6 bg-foreground text-background text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-foreground/85 transition-colors cursor-pointer"
+              >
+                <span>View Selected Works</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-12 px-6 border border-foreground/20 bg-transparent text-foreground text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-foreground hover:bg-foreground/[0.04] transition-colors"
+              >
+                <span>Resume</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
+              <Link
+                href="/blogs"
+                className="inline-flex items-center gap-1.5 h-12 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground/65 hover:text-foreground transition-colors"
+              >
+                <span>Read Blogs</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </motion.div>
+
+            {/* Trust / Proof Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
+              className="mt-9 pt-6 border-t border-foreground/10 w-full flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-bold uppercase tracking-wider text-foreground/55"
+            >
+              <span className="flex items-center gap-1.5 text-foreground/80">
+                <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                5.0 Fiverr
+              </span>
+              <span>LinkedIn Verified</span>
+              <span>50+ Projects Delivered</span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                AI &amp; LLM Integration
+              </span>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Portrait & Stack Proof Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.14 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="w-full max-w-[380px] sm:max-w-[420px] border border-foreground/15 bg-foreground/[0.02] p-3">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
+                <Image
+                  src={avatarUrl}
+                  alt="Moshiur Rahman DEAP - Full Stack Developer"
+                  fill
+                  priority
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 90vw, 420px"
+                />
               </div>
 
-              {/* Hovered Content: Centered Call Icon (slides in from bottom to center) */}
-              <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
-                <div className="flex items-center gap-2">
-                  <Phone className="w-5 h-5 text-background" />
-                  <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-background">
-                    CALL NOW
-                  </span>
+              <div className="pt-3 px-1 flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-bold text-foreground leading-tight">
+                    Moshiur Rahman DEAP
+                  </p>
+                  <p className="text-[11px] font-medium text-foreground/55 mt-0.5">
+                    Full Stack Software Developer
+                  </p>
                 </div>
+                <a
+                  href="mailto:contact@moshiur.pro"
+                  className="px-3.5 py-2 bg-foreground text-background text-[11px] font-bold uppercase tracking-wider hover:bg-foreground/85 transition-colors shrink-0"
+                >
+                  Hire Me
+                </a>
               </div>
-            </a>
+            </div>
           </motion.div>
         </div>
       </section>
