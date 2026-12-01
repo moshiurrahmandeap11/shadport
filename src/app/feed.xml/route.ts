@@ -1,5 +1,7 @@
 import { fetchAllBlogsForSeo } from "@/lib/blogs";
 
+export const revalidate = 60;
+
 export async function GET() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moshiur.pro";
 

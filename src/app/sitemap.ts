@@ -1,6 +1,8 @@
 import { fetchProjects, staticProjects } from "@/lib/projects";
 import { fetchAllBlogsForSeo } from "@/lib/blogs";
 
+export const revalidate = 60;
+
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://moshiur.pro";
 
 export default async function sitemap() {
