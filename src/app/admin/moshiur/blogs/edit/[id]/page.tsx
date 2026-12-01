@@ -19,8 +19,15 @@ export default function EditBlogPage() {
   const updateMutation = useUpdateBlog();
 
   const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
   const [author, setAuthor] = useState("");
   const [description, setDescription] = useState("");
+  const [metaTitle, setMetaTitle] = useState("");
+  const [metaDescription, setMetaDescription] = useState("");
+  const [focusKeyword, setFocusKeyword] = useState("");
+  const [secondaryKeywords, setSecondaryKeywords] = useState("");
+  const [category, setCategory] = useState("");
+  const [tags, setTags] = useState("");
   const [editorContent, setEditorContent] = useState("");
   const [initialContent, setInitialContent] = useState("");
   const [existingThumbnail, setExistingThumbnail] = useState<string | null>(null);
@@ -36,8 +43,15 @@ export default function EditBlogPage() {
     if (data?.data) {
       const blog = data.data;
       setTitle(blog.title);
+      setSlug(blog.slug || "");
       setAuthor(blog.author);
       setDescription(blog.description || "");
+      setMetaTitle(blog.metaTitle || "");
+      setMetaDescription(blog.metaDescription || "");
+      setFocusKeyword(blog.focusKeyword || "");
+      setSecondaryKeywords((blog.secondaryKeywords || []).join(", "));
+      setCategory(blog.category || "");
+      setTags((blog.tags || []).join(", "));
       setInitialContent(blog.content);
       setEditorContent(blog.content);
       setExistingThumbnail(blog.thumbnail?.url || null);
@@ -82,12 +96,19 @@ export default function EditBlogPage() {
     try {
       const formData = new FormData();
       formData.append("title", title.trim());
+      if (slug.trim()) formData.append("slug", slug.trim());
       formData.append("author", author.trim());
       formData.append(
         "description",
-        description.trim() || plainText.substring(0, 150)
+        description.trim() || metaDescription.trim() || plainText.substring(0, 150)
       );
       formData.append("content", content);
+      formData.append("metaTitle", metaTitle.trim());
+      formData.append("metaDescription", metaDescription.trim());
+      formData.append("focusKeyword", focusKeyword.trim());
+      formData.append("secondaryKeywords", secondaryKeywords.trim());
+      formData.append("category", category.trim());
+      formData.append("tags", tags.trim());
       if (thumbnail) formData.append("thumbnail", thumbnail);
       if (media) formData.append("media", media);
       docFiles.forEach((f) => formData.append("files", f));
@@ -167,6 +188,112 @@ export default function EditBlogPage() {
               placeholder="Write your article..."
               onChange={handleEditorChange}
             />
+          </div>
+
+          {/* SEO Settings */}
+          <div className="pt-4 border-t border-white/[0.07] space-y-4">
+            <h3 className="text-sm font-semibold text-white">SEO Settings</h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  SEO Title
+                </label>
+                <input
+                  type="text"
+                  value={metaTitle}
+                  onChange={(e) => setMetaTitle(e.target.value)}
+                  placeholder="Custom search engine title"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  Slug
+                </label>
+                <input
+                  type="text"
+                  value={slug}
+                  onChange={(e) => setSlug(e.target.value)}
+                  placeholder="url-friendly-slug"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  Meta Description
+                </label>
+                <span className="text-[11px] text-gray-500">
+                  {metaDescription.length}/160
+                </span>
+              </div>
+              <textarea
+                value={metaDescription}
+                onChange={(e) => setMetaDescription(e.target.value)}
+                placeholder="Compelling search summary (140-160 characters recommended)"
+                rows={2}
+                maxLength={200}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316] resize-none"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  Focus Keyword
+                </label>
+                <input
+                  type="text"
+                  value={focusKeyword}
+                  onChange={(e) => setFocusKeyword(e.target.value)}
+                  placeholder="e.g. Prisma Singleton Pattern"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  Category
+                </label>
+                <input
+                  type="text"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  placeholder="e.g. Backend Development"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                Secondary Keywords (comma separated)
+              </label>
+              <input
+                type="text"
+                value={secondaryKeywords}
+                onChange={(e) => setSecondaryKeywords(e.target.value)}
+                placeholder="Next.js Prisma, Prisma Client, Prisma Database Connection"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                Tags (comma separated)
+              </label>
+              <input
+                type="text"
+                value={tags}
+                onChange={(e) => setTags(e.target.value)}
+                placeholder="Next.js, Prisma, TypeScript, Database"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+              />
+            </div>
           </div>
         </div>
 

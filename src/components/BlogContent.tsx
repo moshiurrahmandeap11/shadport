@@ -75,6 +75,11 @@ export default function BlogContent({ blog, relatedBlogs = [] }: BlogContentProp
           <article className="lg:col-span-8 min-w-0">
             {/* Meta */}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-xs sm:text-sm text-foreground/55">
+              {blog.category && (
+                <span className="px-2.5 py-0.5 rounded-md bg-[#f97316]/10 text-[#f97316] text-xs font-semibold">
+                  {blog.category}
+                </span>
+              )}
               <span className="font-semibold text-foreground/80">{blog.author}</span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
@@ -139,6 +144,20 @@ export default function BlogContent({ blog, relatedBlogs = [] }: BlogContentProp
               className="prose prose-base sm:prose-lg dark:prose-invert max-w-none blog-content rich-text-content"
               dangerouslySetInnerHTML={{ __html: blog.content }}
             />
+
+            {/* Tags */}
+            {blog.tags && blog.tags.length > 0 && (
+              <div className="mt-8 pt-6 border-t border-foreground/10 flex flex-wrap items-center gap-2">
+                {blog.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 rounded-lg bg-foreground/5 border border-foreground/10 text-xs font-medium text-foreground/70"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Attached Documents / Files */}
             {blog.files && blog.files.length > 0 && (

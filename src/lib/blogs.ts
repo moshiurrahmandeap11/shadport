@@ -28,6 +28,12 @@ export interface Blog {
   content: string;
   author: string;
   description: string;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  focusKeyword?: string | null;
+  secondaryKeywords?: string[];
+  category?: string | null;
+  tags?: string[];
   thumbnail: Thumbnail;
   media: Media | null;
   files?: DocAsset[];

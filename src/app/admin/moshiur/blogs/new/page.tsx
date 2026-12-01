@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import QuillEditor, { QuillEditorRef } from "@/components/editor/QuillEditor";
 import { useCreateBlog } from "@/lib/blogs";
+import { generateSlug } from "@/lib/slug";
 
 export default function NewBlogPage() {
   const router = useRouter();
@@ -15,8 +16,16 @@ export default function NewBlogPage() {
   const createMutation = useCreateBlog();
 
   const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugEdited, setSlugEdited] = useState(false);
   const [author, setAuthor] = useState("Moshiur Rahman");
   const [description, setDescription] = useState("");
+  const [metaTitle, setMetaTitle] = useState("");
+  const [metaDescription, setMetaDescription] = useState("");
+  const [focusKeyword, setFocusKeyword] = useState("");
+  const [secondaryKeywords, setSecondaryKeywords] = useState("");
+  const [category, setCategory] = useState("");
+  const [tags, setTags] = useState("");
   const [editorContent, setEditorContent] = useState("");
   const [thumbnail, setThumbnail] = useState<File | null>(null);
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
@@ -54,12 +63,19 @@ export default function NewBlogPage() {
     try {
       const data = new FormData();
       data.append("title", title.trim());
+      if (slug.trim()) data.append("slug", slug.trim());
       data.append("author", author.trim());
       data.append(
         "description",
-        description.trim() || plainText.substring(0, 150)
+        description.trim() || metaDescription.trim() || plainText.substring(0, 150)
       );
       data.append("content", content);
+      if (metaTitle.trim()) data.append("metaTitle", metaTitle.trim());
+      if (metaDescription.trim()) data.append("metaDescription", metaDescription.trim());
+      if (focusKeyword.trim()) data.append("focusKeyword", focusKeyword.trim());
+      if (secondaryKeywords.trim()) data.append("secondaryKeywords", secondaryKeywords.trim());
+      if (category.trim()) data.append("category", category.trim());
+      if (tags.trim()) data.append("tags", tags.trim());
       if (thumbnail) data.append("thumbnail", thumbnail);
       if (media) data.append("media", media);
       docFiles.forEach((f) => data.append("files", f));
@@ -113,7 +129,13 @@ export default function NewBlogPage() {
             <input
               type="text"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setTitle(val);
+                if (!slugEdited) {
+                  setSlug(generateSlug(val));
+                }
+              }}
               placeholder="Enter article title..."
               required
               className="w-full px-4 py-3 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm sm:text-base font-medium focus:outline-none focus:border-[#f97316]"
@@ -130,6 +152,115 @@ export default function NewBlogPage() {
               placeholder="Write your article..."
               onChange={handleEditorChange}
             />
+          </div>
+
+          {/* SEO Settings */}
+          <div className="pt-4 border-t border-white/[0.07] space-y-4">
+            <h3 className="text-sm font-semibold text-white">SEO Settings</h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  SEO Title
+                </label>
+                <input
+                  type="text"
+                  value={metaTitle}
+                  onChange={(e) => setMetaTitle(e.target.value)}
+                  placeholder="Custom search engine title"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  Slug
+                </label>
+                <input
+                  type="text"
+                  value={slug}
+                  onChange={(e) => {
+                    setSlugEdited(true);
+                    setSlug(e.target.value);
+                  }}
+                  placeholder="url-friendly-slug"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  Meta Description
+                </label>
+                <span className="text-[11px] text-gray-500">
+                  {metaDescription.length}/160
+                </span>
+              </div>
+              <textarea
+                value={metaDescription}
+                onChange={(e) => setMetaDescription(e.target.value)}
+                placeholder="Compelling search summary (140-160 characters recommended)"
+                rows={2}
+                maxLength={200}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316] resize-none"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  Focus Keyword
+                </label>
+                <input
+                  type="text"
+                  value={focusKeyword}
+                  onChange={(e) => setFocusKeyword(e.target.value)}
+                  placeholder="e.g. Prisma Singleton Pattern"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                  Category
+                </label>
+                <input
+                  type="text"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  placeholder="e.g. Backend Development"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                Secondary Keywords (comma separated)
+              </label>
+              <input
+                type="text"
+                value={secondaryKeywords}
+                onChange={(e) => setSecondaryKeywords(e.target.value)}
+                placeholder="Next.js Prisma, Prisma Client, Prisma Database Connection"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+                Tags (comma separated)
+              </label>
+              <input
+                type="text"
+                value={tags}
+                onChange={(e) => setTags(e.target.value)}
+                placeholder="Next.js, Prisma, TypeScript, Database"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white placeholder:text-gray-600 text-sm focus:outline-none focus:border-[#f97316]"
+              />
+            </div>
           </div>
         </div>
 
