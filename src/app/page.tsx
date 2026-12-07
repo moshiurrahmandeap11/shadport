@@ -10,9 +10,9 @@ import Testimonials from "@/components/Testimonials";
 import ContactCTA from "@/components/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh & Fiverr",
+  title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
   description:
-    "Hire Moshiur Rahman DEAP - Top-rated Full Stack Developer in Bangladesh specializing in MERN Stack, Next.js, React.js, Node.js. Best developer on Fiverr & LinkedIn. 10+ successful projects delivered. Available for hire.",
+    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
   keywords: [
     "moshiur rahman",
     "moshiur rahman deap",
@@ -59,12 +59,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@moshiurrahman",
-    title: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh & Fiverr",
+    site: "@__moshiur",
+    title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
     description:
-      "Hire Moshiur Rahman DEAP - Top-rated Full Stack Developer in Bangladesh. MERN Stack, Next.js, React.js, Node.js expert.",
+      "Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
     images: ["https://moshiur.pro/twitter-image"],
-    creator: "@moshiurrahman",
+    creator: "@__moshiur",
   },
   alternates: {
     canonical: "https://moshiur.pro",
@@ -96,8 +96,12 @@ export default function Home() {
               url: "https://moshiur.pro",
               image: "https://moshiur.pro/opengraph-image",
               sameAs: [
-                "https://www.linkedin.com/in/moshiur-rahman",
-                "https://github.com/moshiur-rahman",
+                "https://www.linkedin.com/in/moshiurrahmandeap",
+                "https://github.com/moshiurrahmandeap11",
+                "https://www.fiverr.com/moshiurrahman67",
+                "https://x.com/__moshiur",
+                "https://dev.to/moshiurrahmandeap",
+                "https://hashnode.com/@moshiurrahmandeap",
               ],
               knowsAbout: [
                 "React.js",

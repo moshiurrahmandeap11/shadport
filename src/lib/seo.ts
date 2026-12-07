@@ -43,11 +43,11 @@ export function createMetadata(config: SeoConfig): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      site: "@moshiurrahman",
+      site: "@__moshiur",
       title: config.title,
       description: config.description,
       images: [ogImage],
-      creator: "@moshiurrahman",
+      creator: "@__moshiur",
     },
     alternates: {
       canonical: fullUrl,

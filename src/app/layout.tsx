@@ -22,11 +22,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://moshiur.pro"),
   title: {
-    default: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh & Fiverr",
+    default: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
     template: "%s | Moshiur Rahman DEAP",
   },
   description:
-    "Hire Moshiur Rahman DEAP - Top-rated Full Stack Developer in Bangladesh specializing in MERN Stack, Next.js, React.js, Node.js. Best developer on Fiverr & LinkedIn. 10+ successful projects delivered.",
+    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
   keywords: [
     "moshiur rahman",
     "moshiur rahman deap",
@@ -83,10 +83,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://moshiur.pro",
-    siteName: "Moshiur Rahman DEAP - Full Stack Developer",
-    title: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh & Fiverr",
+    siteName: "Moshiur Rahman DEAP — Full Stack Web & Software Developer",
+    title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
     description:
-      "Hire Moshiur Rahman DEAP - Top-rated Full Stack Developer in Bangladesh specializing in MERN Stack, Next.js, React.js, Node.js. Best developer on Fiverr & LinkedIn.",
+      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
     images: [
       {
         url: "/og_image.png",
@@ -98,12 +98,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@moshiurrahman",
-    title: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh & Fiverr",
+    site: "@__moshiur",
+    title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
     description:
-      "Hire Moshiur Rahman DEAP - Top-rated Full Stack Developer in Bangladesh specializing in MERN Stack, Next.js, React.js, Node.js.",
+      "Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, and custom AI software.",
     images: ["/og_image.png"],
-    creator: "@moshiurrahman",
+    creator: "@__moshiur",
   },
   alternates: {
     canonical: "https://moshiur.pro",
@@ -163,16 +163,45 @@ export default function RootLayout({
                     "Backend Development",
                   ],
                   sameAs: [
-                    "https://www.linkedin.com/in/moshiur-rahman",
-                    "https://github.com/moshiur-rahman",
+                    "https://www.linkedin.com/in/moshiurrahmandeap",
+                    "https://github.com/moshiurrahmandeap11",
+                    "https://www.fiverr.com/moshiurrahman67",
+                    "https://x.com/__moshiur",
+                    "https://dev.to/moshiurrahmandeap",
+                    "https://hashnode.com/@moshiurrahmandeap",
                   ],
                   worksFor: {
                     "@type": "Organization",
-                    name: "Freelance",
+                    name: "Independent Software Engineer",
                   },
                   address: {
                     "@type": "PostalAddress",
-                    addressCountry: "Bangladesh",
+                    addressLocality: "Dhaka",
+                    addressCountry: "BD",
+                  },
+                },
+                {
+                  "@type": "ProfessionalService",
+                  "@id": "https://moshiur.pro/#service",
+                  name: "Moshiur Rahman DEAP — Web & Software Development",
+                  url: "https://moshiur.pro",
+                  image: "https://moshiur.pro/og_image.png",
+                  description:
+                    "Custom web application and software development services in Bangladesh and worldwide using Next.js, React, TypeScript, Node.js, and PostgreSQL.",
+                  provider: {
+                    "@id": "https://moshiur.pro/#person",
+                  },
+                  areaServed: ["Bangladesh", "Worldwide"],
+                  serviceType: [
+                    "Full Stack Web Development",
+                    "Custom Software Development",
+                    "Next.js & React Development",
+                    "AI & LLM Integration",
+                  ],
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: "Dhaka",
+                    addressCountry: "BD",
                   },
                 },
                 {

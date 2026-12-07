@@ -270,9 +270,10 @@ export default function HeroBanner() {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
               className="mt-5 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed"
             >
-              Full-stack engineer specializing in Next.js, TypeScript, Node.js &amp;
-              PostgreSQL—helping startups and founders launch reliable,
-              conversion-ready applications.
+              Full-stack web &amp; software developer in Bangladesh—I&apos;m{" "}
+              <strong className="font-semibold text-foreground">Moshiur Rahman DeaP</strong>,
+              specializing in Next.js, TypeScript, Node.js, PostgreSQL &amp; AI integrations
+              to build reliable, conversion-ready applications.
             </motion.p>
 
             {/* Dual CTA Row */}
