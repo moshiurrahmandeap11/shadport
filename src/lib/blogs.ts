@@ -65,18 +65,181 @@ export interface BlogResponse {
 }
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api";
+const WP_API_ROOT = (process.env.NEXT_PUBLIC_WP_API_URL || "https://cms.moshiur.pro/wp-json").replace(/\/+$/, "");
+
+interface WPTerm {
+  id: number;
+  name: string;
+  slug: string;
+  taxonomy: string;
+}
+
+interface WPPost {
+  id: number;
+  slug: string;
+  link: string;
+  date_gmt?: string;
+  date: string;
+  modified_gmt?: string;
+  modified: string;
+  title: { rendered: string };
+  content: { rendered: string };
+  excerpt: { rendered: string };
+  _embedded?: {
+    author?: Array<{ name?: string }>;
+    "wp:featuredmedia"?: Array<{
+      id?: number;
+      source_url?: string;
+      mime_type?: string;
+    }>;
+    "wp:term"?: WPTerm[][];
+  };
+}
+
+interface RankMathHeadResponse {
+  success: boolean;
+  head?: string;
+}
+
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ");
+}
+
+function stripHtml(html: string): string {
+  return decodeHtmlEntities(html.replace(/<[^>]*>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractMetaContent(headHtml: string, attrName: string, attrValue: string): string | null {
+  const escaped = attrValue.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const patterns = [
+    new RegExp(`<meta[^>]*${attrName}=["']${escaped}["'][^>]*content=["']([^"']*)["'][^>]*>`, "i"),
+    new RegExp(`<meta[^>]*content=["']([^"']*)["'][^>]*${attrName}=["']${escaped}["'][^>]*>`, "i"),
+  ];
+  for (const re of patterns) {
+    const match = headHtml.match(re);
+    if (match?.[1]) return decodeHtmlEntities(match[1].trim());
+  }
+  return null;
+}
+
+function mapWpPostToBlog(post: WPPost, rankMathHead?: string | null): Blog {
+  const featured = post._embedded?.["wp:featuredmedia"]?.[0];
+  const authorName = post._embedded?.author?.[0]?.name?.trim() || "Moshiur Rahman DEAP";
+
+  const termGroups = post._embedded?.["wp:term"] ?? [];
+  const allTerms = termGroups.flat();
+  const categories = allTerms
+    .filter((t) => t.taxonomy === "category" && t.slug !== "uncategorized")
+    .map((t) => decodeHtmlEntities(t.name));
+  const tags = allTerms
+    .filter((t) => t.taxonomy === "post_tag")
+    .map((t) => decodeHtmlEntities(t.name));
+
+  const title = stripHtml(post.title?.rendered || "");
+  const description = stripHtml(post.excerpt?.rendered || "");
+  const content = post.content?.rendered || "";
+
+  let metaTitle: string | null = null;
+  let metaDescription: string | null = null;
+  let focusKeyword: string | null = null;
+  let secondaryKeywords: string[] = [];
+
+  if (rankMathHead) {
+    metaTitle =
+      extractMetaContent(rankMathHead, "property", "og:title") ||
+      extractMetaContent(rankMathHead, "name", "twitter:title");
+    metaDescription =
+      extractMetaContent(rankMathHead, "name", "description") ||
+      extractMetaContent(rankMathHead, "property", "og:description");
+    const rawKeywords = extractMetaContent(rankMathHead, "name", "keywords");
+    if (rawKeywords) {
+      const kwList = rawKeywords
+        .split(",")
+        .map((k) => k.trim())
+        .filter(Boolean);
+      if (kwList.length > 0) {
+        focusKeyword = kwList[0];
+        secondaryKeywords = kwList.slice(1);
+      }
+    }
+  }
+
+  return {
+    _id: String(post.id),
+    title,
+    slug: post.slug,
+    content,
+    author: authorName,
+    description,
+    metaTitle,
+    metaDescription,
+    focusKeyword,
+    secondaryKeywords,
+    category: categories[0] ?? null,
+    tags,
+    thumbnail: {
+      url: featured?.source_url || "",
+      publicId: featured?.id ? String(featured.id) : "",
+      mediaType: featured?.mime_type || "image/jpeg",
+    },
+    media: null,
+    files: [],
+    createdAt: post.date_gmt ? `${post.date_gmt}Z` : post.date,
+    updatedAt: post.modified_gmt ? `${post.modified_gmt}Z` : post.modified,
+  };
+}
+
+async function fetchRankMathHead(postUrl: string): Promise<string | null> {
+  try {
+    const res = await fetch(
+      `${WP_API_ROOT}/rankmath/v1/getHead?url=${encodeURIComponent(postUrl)}`,
+      { next: { revalidate: 60 } }
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as RankMathHeadResponse;
+    return data.success && data.head ? data.head : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Raw fetch helpers supporting Next.js Incremental Static Regeneration (ISR)
- * and TanStack Query client-side data fetching.
+ * and TanStack Query client-side data fetching via Headless WordPress.
  */
 
 export async function fetchBlogs(page = 1, limit = 10): Promise<BlogsResponse> {
-  const res = await fetch(`${API_BASE}/blogs?page=${page}&limit=${limit}&summary=true`, {
-    next: { revalidate: 60 },
-  });
-  if (!res.ok) throw new Error("Failed to fetch blogs");
-  return res.json();
+  const res = await fetch(
+    `${WP_API_ROOT}/wp/v2/posts?_embed&status=publish&per_page=${limit}&page=${page}`,
+    { next: { revalidate: 60 } }
+  );
+  if (!res.ok) throw new Error("Failed to fetch blogs from WordPress");
+
+  const posts = (await res.json()) as WPPost[];
+  const totalItems = Number(res.headers.get("X-WP-Total") || posts.length);
+  const totalPages = Math.max(1, Number(res.headers.get("X-WP-TotalPages") || 1));
+
+  return {
+    success: true,
+    message: "Blogs fetched from WordPress",
+    data: posts.map((post) => mapWpPostToBlog(post)),
+    pagination: {
+      currentPage: page,
+      totalPages,
+      totalItems,
+      itemsPerPage: limit,
+    },
+  };
 }
 
 export async function fetchAllBlogsForSeo(): Promise<Blog[]> {
@@ -91,11 +254,35 @@ export async function fetchAllBlogsForSeo(): Promise<Blog[]> {
 }
 
 export const fetchBlogById = cache(async (idOrSlug: string): Promise<BlogResponse> => {
-  const res = await fetch(`${API_BASE}/blogs/${idOrSlug}`, {
-    next: { revalidate: 60 },
-  });
-  if (!res.ok) throw new Error("Failed to fetch blog");
-  return res.json();
+  let post: WPPost | undefined;
+
+  const slugRes = await fetch(
+    `${WP_API_ROOT}/wp/v2/posts?slug=${encodeURIComponent(idOrSlug)}&_embed`,
+    { next: { revalidate: 60 } }
+  );
+  if (slugRes.ok) {
+    const slugPosts = (await slugRes.json()) as WPPost[];
+    post = slugPosts[0];
+  }
+
+  if (!post && /^\d+$/.test(idOrSlug)) {
+    const idRes = await fetch(`${WP_API_ROOT}/wp/v2/posts/${idOrSlug}?_embed`, {
+      next: { revalidate: 60 },
+    });
+    if (idRes.ok) {
+      post = (await idRes.json()) as WPPost;
+    }
+  }
+
+  if (!post) throw new Error("Failed to fetch blog from WordPress");
+
+  const rankMathHead = post.link ? await fetchRankMathHead(post.link) : null;
+
+  return {
+    success: true,
+    message: "Blog fetched from WordPress",
+    data: mapWpPostToBlog(post, rankMathHead),
+  };
 });
 
 // ── TanStack Query hooks ──────────────────────────────────────────────────

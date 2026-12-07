@@ -7,6 +7,7 @@ import { z } from "zod";
 const envSchema = z.object({
   // API
   NEXT_PUBLIC_API_BASE_URL: z.string().url().default("http://localhost:8080/api"),
+  NEXT_PUBLIC_WP_API_URL: z.string().url().default("https://cms.moshiur.pro/wp-json"),
 
   // Admin Auth
   NEXT_PUBLIC_ADMIN_EMAIL: z.string().email().default("admin@moshiur.pro"),
@@ -31,6 +32,7 @@ const envSchema = z.object({
  */
 export const env = envSchema.parse({
   NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  NEXT_PUBLIC_WP_API_URL: process.env.NEXT_PUBLIC_WP_API_URL,
   NEXT_PUBLIC_ADMIN_EMAIL: process.env.NEXT_PUBLIC_ADMIN_EMAIL,
   ADMIN_PASSWORD_HASH: process.env.ADMIN_PASSWORD_HASH,
   JWT_SECRET: process.env.JWT_SECRET,
@@ -47,6 +49,7 @@ export const env = envSchema.parse({
  */
 export const clientEnv = {
   API_BASE_URL: env.NEXT_PUBLIC_API_BASE_URL,
+  WP_API_URL: env.NEXT_PUBLIC_WP_API_URL,
   ADMIN_EMAIL: env.NEXT_PUBLIC_ADMIN_EMAIL,
   BOOKING_URL: env.NEXT_PUBLIC_BOOKING_URL,
   RESUME_URL: env.NEXT_PUBLIC_RESUME_URL,
