@@ -271,7 +271,7 @@ export default function HeroBanner() {
               className="mt-5 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed"
             >
               Full-stack web &amp; software developer in Bangladesh—I&apos;m{" "}
-              <strong className="font-semibold text-foreground">Moshiur Rahman DeaP</strong>,
+              <strong className="font-semibold text-foreground">Moshiur Rahman Deap</strong>,
               specializing in Next.js, TypeScript, Node.js, PostgreSQL &amp; AI integrations
               to build reliable, conversion-ready applications.
             </motion.p>
