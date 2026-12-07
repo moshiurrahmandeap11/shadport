@@ -147,7 +147,12 @@ function mapWpPostToBlog(post: WPPost, rankMathHead?: string | null): Blog {
 
   const title = stripHtml(post.title?.rendered || "");
   const description = stripHtml(post.excerpt?.rendered || "");
-  const content = post.content?.rendered || "";
+  const wpSiteOrigin = WP_API_ROOT.replace(/\/wp-json$/, "");
+  const rawContent = post.content?.rendered || "";
+  const content = rawContent.replace(
+    new RegExp(`href=["']${wpSiteOrigin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/([^/"']+)/?["']`, "gi"),
+    'href="/blogs/$1"'
+  );
 
   let metaTitle: string | null = null;
   let metaDescription: string | null = null;
