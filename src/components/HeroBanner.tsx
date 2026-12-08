@@ -273,7 +273,7 @@ export default function HeroBanner() {
               Full-stack <strong className="font-semibold text-foreground">web developer</strong> &amp;{" "}
               <strong className="font-semibold text-foreground">software engineer in Bangladesh</strong>—I&apos;m{" "}
               <strong className="font-semibold text-foreground">Moshiur Rahman Deap</strong>,
-              helping startups and founders ship fast, scalable web products with{" "}
+              building fast, scalable web products that ship reliably with{" "}
               <strong className="font-semibold text-foreground">Next.js</strong>, TypeScript, Node.js,
               PostgreSQL &amp; custom AI software.
             </motion.p>

@@ -270,7 +270,7 @@ export default function ContactCTA() {
               </div>
             </div>
 
-            {/* Location */}
+            {/* Location & Share */}
             <div>
               <h3 className="text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-4">
                 Location
@@ -278,6 +278,38 @@ export default function ContactCTA() {
               <div className="flex items-start gap-2 text-sm text-foreground/60">
                 <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <span>Based on Mymensingh, Bangladesh</span>
+              </div>
+              <div className="mt-5 flex items-center gap-3 text-xs font-medium text-foreground/50">
+                <span className="uppercase tracking-wider text-foreground/70 font-semibold">Share:</span>
+                <a
+                  href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmoshiur.pro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on LinkedIn"
+                  className="hover:text-foreground transition-colors"
+                >
+                  LinkedIn
+                </a>
+                <span>·</span>
+                <a
+                  href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmoshiur.pro&text=Moshiur%20Rahman%20DEAP%20-%20Full%20Stack%20Developer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on X"
+                  className="hover:text-foreground transition-colors"
+                >
+                  X
+                </a>
+                <span>·</span>
+                <a
+                  href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmoshiur.pro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Share on Facebook"
+                  className="hover:text-foreground transition-colors"
+                >
+                  Facebook
+                </a>
               </div>
             </div>
           </div>
