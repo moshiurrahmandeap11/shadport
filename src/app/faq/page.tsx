@@ -3,50 +3,61 @@ import { Metadata } from "next";
 import { createMetadata, createFaqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
-  title: "FAQ | Moshiur Rahman DEAP - Full Stack Developer",
+  title: "FAQ | Moshiur Rahman DEAP — Full Stack Web & Software Developer",
   description:
-    "Frequently asked questions about hiring Moshiur Rahman DEAP, services, pricing, process, and technologies. Best full stack developer in Bangladesh.",
+    "Frequently asked questions about hiring Moshiur Rahman DEAP as a freelance or remote full stack developer in Bangladesh—covering Next.js, TypeScript, Node.js, PostgreSQL, SEO, and project timelines.",
   keywords: [
-    "faq",
-    "moshiur rahman faq",
-    "hire developer faq",
-    "full stack developer services",
-    "web development pricing",
-    "freelance developer bangladesh",
+    "hire web developer bangladesh",
+    "freelance software engineer bangladesh",
+    "hire nextjs developer",
+    "remote full stack developer",
+    "nextjs seo optimization",
+    "headless wordpress nextjs",
+    "web application developer bangladesh",
   ],
   url: "/faq",
 });
 
 const faqs = [
   {
-    question: "What services do you offer?",
+    question: "What services do you offer as a full-stack web & software developer?",
     answer:
-      "I offer full-stack web development services including frontend development with React.js and Next.js, backend development with Node.js and Express, database design with MongoDB and PostgreSQL, API development, and deployment. I also provide consulting and code review services.",
+      "I provide end-to-end full-stack web development and custom software development—including Next.js and React.js frontends, TypeScript and Node.js / Express backends, PostgreSQL and MongoDB database architecture with Prisma ORM, e-commerce platforms, SaaS MVPs, and AI/LLM integrations.",
   },
   {
-    question: "What is your typical project process?",
+    question: "Can I hire you as a freelance software engineer or remote full-stack developer outside Bangladesh?",
     answer:
-      "My process includes four phases: (1) Requirement Gathering - understanding your needs and goals, (2) Planning & Research - creating detailed roadmaps and architecture, (3) Development - writing clean, efficient code with regular updates, and (4) Maintenance & Support - ongoing support and optimizations.",
+      "Yes. While I am based in Dhaka, Bangladesh, I work remotely with startups, agencies, and founders worldwide across the US, Europe, and the Middle East on both fixed-scope projects and long-term retainers.",
   },
   {
-    question: "How long does a typical project take?",
+    question: "What is your stack for Next.js SEO optimization and Core Web Vitals?",
     answer:
-      "Project timelines vary based on complexity. A simple landing page takes 1-2 weeks, a full-stack web application takes 4-8 weeks, and complex platforms may take 2-3 months. I provide detailed timelines during the planning phase.",
+      "I build with the Next.js App Router, TypeScript, and Tailwind CSS using Server Components (SSR) and Incremental Static Regeneration (ISR), paired with dynamic XML sitemaps, canonical URLs, Open Graph tags, and structured JSON-LD schema for fast Core Web Vitals and strong Google indexing.",
   },
   {
-    question: "What technologies do you specialize in?",
+    question: "Do you build headless WordPress with Next.js?",
     answer:
-      "I specialize in the MERN Stack (MongoDB, Express.js, React.js, Node.js), Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma, and modern cloud deployment. I stay updated with the latest web technologies.",
+      "Yes. For content-heavy sites and blogs, I integrate headless WordPress via the WP REST API with Rank Math SEO and Next.js ISR—giving teams an easy editorial dashboard while keeping the frontend blazingly fast and SEO-ready.",
   },
   {
-    question: "Do you offer ongoing maintenance?",
+    question: "How do you handle Next.js Server Actions vs API routes and Prisma in production?",
     answer:
-      "Yes, I offer monthly maintenance packages that include bug fixes, security updates, performance optimizations, and feature enhancements. This ensures your application stays secure and up-to-date.",
+      "I use Next.js Server Actions for tightly coupled form mutations, dedicated Node.js / Express or route handlers for external REST APIs and webhooks, and the Prisma singleton pattern with PostgreSQL connection pooling to prevent connection exhaustion in serverless environments.",
   },
   {
-    question: "How do we get started?",
+    question: "What is your typical project process and timeline?",
     answer:
-      "Simply reach out through the contact form or book a free consultation call. We will discuss your project requirements, timeline, and budget. I will then provide a detailed proposal and we can begin.",
+      "My process has four phases: (1) Requirement Gathering & Architecture, (2) Planning & UI/Data Modeling, (3) Iterative Full-Stack Development with regular demos, and (4) Deployment & Ongoing Maintenance. Landing pages typically take 1–2 weeks, full-stack web applications take 4–8 weeks, and larger SaaS platforms take 2–3 months.",
+  },
+  {
+    question: "Do you offer ongoing maintenance and post-launch support?",
+    answer:
+      "Yes, I offer monthly maintenance and feature retainers covering bug fixes, dependency and security updates, Core Web Vitals monitoring, and new feature rollouts.",
+  },
+  {
+    question: "How do we get started on a project?",
+    answer:
+      "Reach out via the contact form on my portfolio or email contact@moshiur.pro. We will review your goals, tech requirements, timeline, and budget, and I will send a clear scope and milestone proposal.",
   },
 ];
 

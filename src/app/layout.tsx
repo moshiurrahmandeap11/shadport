@@ -22,11 +22,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://moshiur.pro"),
   title: {
-    default: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
+    default: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
     template: "%s | Moshiur Rahman DEAP",
   },
   description:
-    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
+    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/profile.png",
+  },
   keywords: [
     "moshiur rahman",
     "moshiur rahman deap",
@@ -83,10 +87,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://moshiur.pro",
-    siteName: "Moshiur Rahman DEAP — Full Stack Web & Software Developer",
-    title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
+    siteName: "Moshiur Rahman DEAP — Full Stack Developer",
+    title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
     description:
-      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
+      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
     images: [
       {
         url: "/og_image.png",
@@ -99,9 +103,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@__moshiur",
-    title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
+    title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
     description:
-      "Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, and custom AI software.",
+      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
     images: ["/og_image.png"],
     creator: "@__moshiur",
   },
@@ -144,9 +148,9 @@ export default function RootLayout({
                   alternateName: ["Moshiur Rahman", "Moshiur Rahman Developer", "Moshiur Rahman DEAP Developer"],
                   url: "https://moshiur.pro",
                   image: "https://moshiur.pro/og_image.png",
-                  jobTitle: "Full Stack Developer",
+                  jobTitle: "Full Stack Web & Software Developer",
                   description:
-                    "Best Full Stack Developer in Bangladesh specializing in MERN Stack, Next.js, React.js, Node.js. Top-rated developer on Fiverr and LinkedIn.",
+                    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
                   knowsAbout: [
                     "React.js",
                     "Next.js",
@@ -208,9 +212,9 @@ export default function RootLayout({
                   "@type": "WebSite",
                   "@id": "https://moshiur.pro/#website",
                   url: "https://moshiur.pro",
-                  name: "Moshiur Rahman DEAP - Full Stack Developer Portfolio",
+                  name: "Moshiur Rahman DEAP — Full Stack Web & Software Developer",
                   description:
-                    "Portfolio of Moshiur Rahman DEAP, the best full stack developer in Bangladesh. Hire for MERN stack, Next.js, React.js projects.",
+                    "Portfolio and technical blog of Moshiur Rahman DEAP, a Full Stack Web & Software Developer in Bangladesh building Next.js, React, TypeScript, Node.js, and PostgreSQL applications.",
                   publisher: {
                     "@id": "https://moshiur.pro/#person",
                   },

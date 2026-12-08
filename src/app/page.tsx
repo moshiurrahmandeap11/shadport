@@ -10,9 +10,9 @@ import Testimonials from "@/components/Testimonials";
 import ContactCTA from "@/components/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
+  title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
   description:
-    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
+    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
   keywords: [
     "moshiur rahman",
     "moshiur rahman deap",
@@ -42,12 +42,12 @@ export const metadata: Metadata = {
     "remote developer bangladesh",
   ],
   openGraph: {
-    title: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh & Fiverr",
+    title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
     description:
-      "Hire Moshiur Rahman DEAP - Top-rated Full Stack Developer in Bangladesh. MERN Stack, Next.js, React.js, Node.js expert. 10+ projects delivered.",
+      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
     url: "https://moshiur.pro",
     type: "website",
-    siteName: "Moshiur Rahman DEAP - Full Stack Developer",
+    siteName: "Moshiur Rahman DEAP — Full Stack Developer",
     images: [
       {
         url: "https://moshiur.pro/opengraph-image",
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@__moshiur",
-    title: "Moshiur Rahman DEAP | Full Stack Web & Software Developer in Bangladesh",
+    title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
     description:
-      "Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
+      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
     images: ["https://moshiur.pro/twitter-image"],
     creator: "@__moshiur",
   },
@@ -82,45 +82,11 @@ export default function Home() {
             "@type": "ProfilePage",
             "@id": "https://moshiur.pro/#profilepage",
             url: "https://moshiur.pro",
-            name: "Moshiur Rahman DEAP - Full Stack Developer Portfolio",
+            name: "Moshiur Rahman DEAP — Full Stack Web & Software Developer Portfolio",
             description:
-              "Portfolio of Moshiur Rahman DEAP, the best full stack developer in Bangladesh. Specializes in MERN Stack, Next.js, React.js, Node.js.",
+              "Portfolio of Moshiur Rahman DEAP, a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
             mainEntity: {
-              "@type": "Person",
               "@id": "https://moshiur.pro/#person",
-              name: "Moshiur Rahman DEAP",
-              alternateName: ["Moshiur Rahman", "Moshiur Rahman Developer"],
-              jobTitle: "Full Stack Developer",
-              description:
-                "Best Full Stack Developer in Bangladesh. MERN Stack expert with 10+ successful projects.",
-              url: "https://moshiur.pro",
-              image: "https://moshiur.pro/opengraph-image",
-              sameAs: [
-                "https://www.linkedin.com/in/moshiurrahmandeap",
-                "https://github.com/moshiurrahmandeap11",
-                "https://www.fiverr.com/moshiurrahman67",
-                "https://x.com/__moshiur",
-                "https://dev.to/moshiurrahmandeap",
-                "https://hashnode.com/@moshiurrahmandeap",
-              ],
-              knowsAbout: [
-                "React.js",
-                "Next.js",
-                "Node.js",
-                "MongoDB",
-                "Express.js",
-                "TypeScript",
-                "Tailwind CSS",
-                "Full Stack Development",
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressCountry: "Bangladesh",
-              },
-              worksFor: {
-                "@type": "Organization",
-                name: "Freelance",
-              },
             },
             hasPart: [
               {

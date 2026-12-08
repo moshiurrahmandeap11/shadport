@@ -12,6 +12,21 @@ const nextConfig: NextConfig = {
     ],
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.moshiur.pro",
+          },
+        ],
+        destination: "https://moshiur.pro/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

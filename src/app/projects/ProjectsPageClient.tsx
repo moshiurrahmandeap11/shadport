@@ -77,10 +77,11 @@ export default function ProjectsPageClient() {
           </span>
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground tracking-tight">
-          All Projects
+          All Projects &amp; Case Studies
         </h1>
-        <p className="text-foreground/50 mt-3 max-w-lg">
-          A collection of full-stack web applications built with modern technologies.
+        <p className="text-foreground/55 mt-3 max-w-2xl">
+          Real-world full-stack web development and custom software projects—built with Next.js,
+          React, TypeScript, Node.js, Prisma, PostgreSQL, and the MERN stack for clients worldwide.
         </p>
       </div>
 
