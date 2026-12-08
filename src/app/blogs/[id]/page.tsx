@@ -81,11 +81,11 @@ export async function generateMetadata({
       },
       twitter: {
         card: "summary_large_image",
-        site: "@moshiurrahman",
+        site: "@__moshiur",
         title: seoTitle,
         description,
         images: [ogImage],
-        creator: "@moshiurrahman",
+        creator: "@__moshiur",
       },
       alternates: {
         canonical: url,
