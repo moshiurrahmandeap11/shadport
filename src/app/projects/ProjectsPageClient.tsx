@@ -4,24 +4,26 @@ import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { staticProjects } from "@/lib/projects";
+import { staticProjects, useProjects } from "@/lib/projects";
 import { ArrowUpRight, FolderKanban, Search, X, SlidersHorizontal } from "lucide-react";
 import ProjectLinks from "./ProjectLinks";
 import { SkeletonCard } from "@/components/ui/Skeleton";
-
-// Extract all unique tech stacks
-const allTechStacks = Array.from(
-  new Set(staticProjects.flatMap((p) => p.techStack))
-).sort();
 
 export default function ProjectsPageClient() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTech, setSelectedTech] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"newest" | "alphabetical">("newest");
-  const [isLoading] = useState(false);
+
+  const { data: projectsData, isLoading } = useProjects();
+  const baseProjects = projectsData?.data?.length ? projectsData.data : staticProjects;
+
+  const allTechStacks = useMemo(
+    () => Array.from(new Set(baseProjects.flatMap((p) => p.techStack))).sort(),
+    [baseProjects]
+  );
 
   const filteredProjects = useMemo(() => {
-    let filtered = [...staticProjects];
+    let filtered = [...baseProjects];
 
     // Search filter
     if (searchQuery.trim()) {
@@ -50,7 +52,7 @@ export default function ProjectsPageClient() {
     }
 
     return filtered;
-  }, [searchQuery, selectedTech, sortBy]);
+  }, [baseProjects, searchQuery, selectedTech, sortBy]);
 
   const toggleTech = (tech: string) => {
     setSelectedTech((prev) =>
@@ -190,14 +192,14 @@ export default function ProjectsPageClient() {
                   href={`/projects/${project.slug}`}
                   className="group block"
                 >
-                  <div className="h-full rounded-2xl sm:rounded-3xl border border-foreground/10 bg-foreground/[0.02] overflow-hidden transition-all duration-500 hover:shadow-xl hover:border-foreground/20 hover:scale-[1.02]">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#111827]">
+                  <div className="h-full rounded-2xl sm:rounded-3xl border border-foreground/10 bg-foreground/[0.02] overflow-hidden transition-all duration-500 hover:shadow-xl hover:border-foreground/20">
+                    <div className="relative aspect-video overflow-hidden bg-neutral-950">
                       {project.thumbnail?.url ? (
                         <Image
                           src={project.thumbnail.url}
                           alt={project.title}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="object-contain"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       ) : project.screenshots[0] ? (
@@ -205,7 +207,7 @@ export default function ProjectsPageClient() {
                           src={project.screenshots[0]}
                           alt={project.title}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="object-contain"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       ) : (

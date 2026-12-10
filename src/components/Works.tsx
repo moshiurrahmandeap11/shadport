@@ -184,7 +184,6 @@ export default function Works() {
         >
           {projects.map((project, index) => {
             const bgColor = projectColors[index % projectColors.length];
-            const isReversed = index % 2 === 1;
 
             return (
               <div
@@ -200,11 +199,7 @@ export default function Works() {
                   className="w-full rounded-2xl sm:rounded-3xl lg:rounded-[36px] overflow-hidden transition-all duration-500 hover:shadow-2xl lg:h-[600px]"
                   style={{ backgroundColor: bgColor }}
                 >
-                  <div
-                    className={`flex flex-col h-full ${
-                      isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
-                    } lg:items-stretch`}
-                  >
+                  <div className="flex flex-col h-full lg:flex-row lg:items-stretch">
                     {/* Content Side */}
                     <div className="flex-1 p-8 sm:p-12 lg:p-16 flex flex-col justify-between min-h-[340px] sm:min-h-[380px] lg:h-full">
                       {/* Top: Category */}
@@ -266,22 +261,22 @@ export default function Works() {
                     </div>
 
                     {/* Image Side - Device Mockup Style */}
-                    <div className="flex-1 relative min-h-[320px] sm:min-h-[380px] lg:h-full p-6 sm:p-10 lg:p-14 flex items-center justify-center">
-                      <div className="relative w-full max-w-[660px] aspect-[4/3]">
+                    <div className="flex-1 relative min-h-[260px] sm:min-h-[340px] lg:h-full p-6 sm:p-10 lg:p-12 flex items-center justify-center">
+                      <div className="relative w-full max-w-[680px] aspect-video">
                         {/* Device frame / laptop mockup */}
-                        <div className="absolute inset-0 rounded-lg sm:rounded-xl overflow-hidden bg-white shadow-2xl">
+                        <div className="absolute inset-0 rounded-lg sm:rounded-xl overflow-hidden bg-neutral-950 shadow-2xl">
                           {(project.thumbnail?.url || project.screenshots[0]) && (
                             <Image
                               src={project.thumbnail?.url || project.screenshots[0]}
                               alt={project.title}
                               fill
-                              className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                              className="object-contain"
                               sizes="(max-width: 1024px) 100vw, 50vw"
                             />
                           )}
                         </div>
                         {/* Laptop base / bottom bar */}
-                        <div className="absolute -bottom-2 sm:-bottom-3 left-1/2 -translate-x-1/2 w-[115%] h-3 sm:h-4 bg-gradient-to-b from-gray-300 to-gray-400 rounded-b-lg shadow-lg" />
+                        <div className="absolute -bottom-2 sm:-bottom-3 left-1/2 -translate-x-1/2 w-[110%] h-3 sm:h-4 bg-gradient-to-b from-gray-300 to-gray-400 rounded-b-lg shadow-lg" />
                       </div>
 
                       {/* Hover overlay with arrow */}

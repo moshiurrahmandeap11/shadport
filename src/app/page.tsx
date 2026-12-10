@@ -91,21 +91,59 @@ export default function Home() {
             hasPart: [
               {
                 "@type": "CreativeWork",
-                name: "BookShelf - Full Stack Web Application",
-                description: "Modern full-stack web application for digital books",
-                url: "https://moshiur.pro/projects/book-shelf",
+                name: "Labto AI - Embeddable AI Shopping Assistant & Website Copilot",
+                description:
+                  "Autonomous, embeddable AI shopping assistant & website copilot (<15KB script) featuring pgvector product RAG, automated policy scraping, and 1-click cart injection.",
+                url: "https://moshiur.pro/projects/labto-ai",
               },
               {
                 "@type": "CreativeWork",
-                name: "BD BOOK - Social Media Platform",
-                description: "AI-powered social media platform for Bangladesh",
-                url: "https://moshiur.pro/projects/bd-book",
+                name: "WhyBase - Local MCP Knowledge Server & AST Dependency Graph",
+                description:
+                  "100% local MCP knowledge server and AST + Git dependency graph giving AI coding tools memory of why code exists and what breaks on edit.",
+                url: "https://moshiur.pro/projects/whybase",
               },
               {
                 "@type": "CreativeWork",
-                name: "Career Crafter - AI Career Guidance",
-                description: "AI-powered career guidance platform",
-                url: "https://moshiur.pro/projects/career-crafter",
+                name: "REGAR Switzerland - Swiss Luxury E-Commerce & Giveaway Platform",
+                description:
+                  "Swiss luxury promotional e-commerce & automated monthly prize-draw platform built on Shopify with live draw countdowns and CHF checkout.",
+                url: "https://moshiur.pro/projects/regar-switzerland",
+              },
+              {
+                "@type": "CreativeWork",
+                name: "Fifth Sense Perfumes - Luxury Fragrance E-Commerce Storefront",
+                description:
+                  "Full-stack luxury fragrance e-commerce storefront featuring olfactory pyramid discovery, slide-over Fragrance Bag, Stripe & COD express checkout, and AI shopping copilot.",
+                url: "https://moshiur.pro/projects/fifth-sense-perfumes",
+              },
+              {
+                "@type": "CreativeWork",
+                name: "8AM NEWS - Multilingual Digital Newspaper Platform",
+                description:
+                  "Full-stack bilingual (EN/RU) digital newspaper & student journalism platform featuring breaking news tickers, category feeds, archive filtering, and author portfolios.",
+                url: "https://moshiur.pro/projects/8am-news",
+              },
+              {
+                "@type": "CreativeWork",
+                name: "Arnob — Sports Journal - Bilingual Sports Journalism Platform",
+                description:
+                  "Bilingual (English/Russian) sports journalism, tactical match analysis, field photography, and sideline video dispatch platform with custom media modals and dark mode.",
+                url: "https://moshiur.pro/projects/arnob-sports-journal",
+              },
+              {
+                "@type": "CreativeWork",
+                name: "Labtobit Studio - 3D Animated Agency Landing Page",
+                description:
+                  "3D animated digital product agency landing page featuring interactive geometric sculptures, scroll-pinned showreel transitions, and a radial client network.",
+                url: "https://moshiur.pro/projects/labtobit-studio",
+              },
+              {
+                "@type": "CreativeWork",
+                name: "Just One - One-Command Local AI Setup for Code Editors",
+                description:
+                  "One-command local AI & codebase RAG automator that installs Ollama, profiles RAM/GPU VRAM, pulls coding models, and configures Continue for VS Code & Cursor.",
+                url: "https://moshiur.pro/projects/just-one",
               },
             ],
           }),
