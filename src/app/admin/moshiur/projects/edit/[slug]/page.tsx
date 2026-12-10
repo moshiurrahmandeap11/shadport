@@ -23,6 +23,8 @@ export default function EditProjectPage() {
   const updateMutation = useUpdateProject();
 
   const [title, setTitle] = useState("");
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoKeywordsText, setSeoKeywordsText] = useState("");
   const [order, setOrder] = useState(0);
   const [shortDescription, setShortDescription] = useState("");
   const [description, setDescription] = useState("");
@@ -47,6 +49,8 @@ export default function EditProjectPage() {
     if (data?.data) {
       const p = data.data;
       setTitle(p.title);
+      setSeoTitle(p.seoTitle || "");
+      setSeoKeywordsText((p.seoKeywords || []).join("\n"));
       setOrder(p.order ?? 0);
       setShortDescription(p.short_description || "");
       setDescription(p.description || "");
@@ -80,6 +84,8 @@ export default function EditProjectPage() {
     try {
       const formData = new FormData();
       formData.append("title", title.trim());
+      formData.append("seoTitle", seoTitle.trim());
+      formData.append("seoKeywords", JSON.stringify(splitLines(seoKeywordsText)));
       formData.append("order", String(order));
       formData.append("short_description", shortDescription.trim());
       formData.append("description", description.trim());
@@ -181,6 +187,32 @@ export default function EditProjectPage() {
 
           <div>
             <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+              SEO Headline / H1 (Optional)
+            </label>
+            <input
+              type="text"
+              value={seoTitle}
+              onChange={(e) => setSeoTitle(e.target.value)}
+              placeholder="e.g. Labto AI: Embeddable AI Sales Agent for E-Commerce"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#f97316]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+              Solutions &amp; Search Topics (1 per line, Optional)
+            </label>
+            <textarea
+              value={seoKeywordsText}
+              onChange={(e) => setSeoKeywordsText(e.target.value)}
+              rows={4}
+              placeholder={"ai sales agent for online store\nbest ai chatbot for shopify"}
+              className="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white text-xs focus:outline-none focus:border-[#f97316]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
               Short Description
             </label>
             <textarea
@@ -194,12 +226,12 @@ export default function EditProjectPage() {
 
           <div>
             <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
-              Full Description
+              Full Description (Markdown headings, paragraphs &amp; tables supported)
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              rows={4}
+              rows={10}
               required
               className="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#f97316]"
             />

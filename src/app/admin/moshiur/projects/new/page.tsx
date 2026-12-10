@@ -20,6 +20,8 @@ export default function NewProjectPage() {
   const createMutation = useCreateProject();
 
   const [title, setTitle] = useState("");
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoKeywordsText, setSeoKeywordsText] = useState("");
   const [slug, setSlug] = useState("");
   const [order, setOrder] = useState(0);
   const [shortDescription, setShortDescription] = useState("");
@@ -68,6 +70,8 @@ export default function NewProjectPage() {
     try {
       const formData = new FormData();
       formData.append("title", title.trim());
+      if (seoTitle.trim()) formData.append("seoTitle", seoTitle.trim());
+      formData.append("seoKeywords", JSON.stringify(splitLines(seoKeywordsText)));
       formData.append("slug", (slug || generateSlug(title)).trim());
       formData.append("order", String(order));
       formData.append("short_description", shortDescription.trim());
@@ -162,6 +166,32 @@ export default function NewProjectPage() {
 
           <div>
             <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+              SEO Headline / H1 (Optional)
+            </label>
+            <input
+              type="text"
+              value={seoTitle}
+              onChange={(e) => setSeoTitle(e.target.value)}
+              placeholder="e.g. Labto AI: Embeddable AI Sales Agent for E-Commerce"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#f97316]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
+              Solutions &amp; Search Topics (1 per line, Optional)
+            </label>
+            <textarea
+              value={seoKeywordsText}
+              onChange={(e) => setSeoKeywordsText(e.target.value)}
+              rows={3}
+              placeholder={"ai sales agent for online store\nbest ai chatbot for shopify"}
+              className="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white text-xs focus:outline-none focus:border-[#f97316]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
               Slug
             </label>
             <input
@@ -190,14 +220,14 @@ export default function NewProjectPage() {
 
           <div>
             <label className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">
-              Full Description
+              Full Description (Markdown headings, paragraphs &amp; tables supported)
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              rows={4}
+              rows={8}
               required
-              placeholder="Detailed project overview..."
+              placeholder="## Overview&#10;&#10;Detailed project paragraphs and comparison tables..."
               className="w-full px-4 py-2.5 rounded-xl bg-[#070b14] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-[#f97316]"
             />
           </div>

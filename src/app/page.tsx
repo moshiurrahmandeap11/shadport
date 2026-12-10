@@ -93,7 +93,7 @@ export default function Home() {
                 "@type": "CreativeWork",
                 name: "Labto AI - Embeddable AI Shopping Assistant & Website Copilot",
                 description:
-                  "Autonomous, embeddable AI shopping assistant & website copilot (<15KB script) featuring pgvector product RAG, automated policy scraping, and 1-click cart injection.",
+                  "Autonomous, embeddable AI shopping assistant & website copilot for Shopify, WooCommerce, Webflow & Next.js featuring pgvector RAG search and 1-click cart injection.",
                 url: "https://moshiur.pro/projects/labto-ai",
               },
               {

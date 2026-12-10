@@ -14,7 +14,13 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!hydrated || pathname?.startsWith("/admin") || pathname?.startsWith("/blogs")) return;
+    if (
+      !hydrated ||
+      pathname?.startsWith("/admin") ||
+      pathname?.startsWith("/blogs") ||
+      pathname?.startsWith("/projects/")
+    )
+      return;
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

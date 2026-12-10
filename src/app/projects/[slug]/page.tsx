@@ -3,6 +3,14 @@ import { fetchProjectBySlug, staticProjects } from "@/lib/projects";
 import ProjectDetailClient from "./ProjectDetailClient";
 import { notFound } from "next/navigation";
 
+export const revalidate = 60;
+
+function trimMetaDescription(text: string, maxLen = 155): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, maxLen - 3).trimEnd()}...`;
+}
+
 // Generate static params for all projects (fallback to static for build)
 export async function generateStaticParams() {
   // During build, use static projects since API may not be available
@@ -31,68 +39,50 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | Moshiur Rahman DEAP",
+      title: "Project Not Found",
       description: "This project could not be found.",
     };
   }
 
-  const title = `${project.title} | Project by Moshiur Rahman DEAP - Best Full Stack Developer in Bangladesh`;
-  const description =
-    project.short_description +
-    ` Built by Moshiur Rahman DEAP, best full stack developer in Bangladesh specializing in ${project.techStack.join(", ")}. Hire for your next project.`;
+  const title = project.seoTitle?.trim() || `${project.title} — Case Study`;
+  const description = trimMetaDescription(project.short_description);
   const url = `https://moshiur.pro/projects/${slug}`;
-  const ogImage = project.screenshots[0] || "https://moshiur.pro/opengraph-image";
+  const ogImage =
+    project.thumbnail?.url ||
+    project.screenshots[0] ||
+    "https://moshiur.pro/opengraph-image";
 
   return {
     title,
     description,
-    keywords: [
-      "moshiur rahman",
-      "moshiur rahman deap",
-      project.title.toLowerCase(),
-      ...project.techStack.map((t) => t.toLowerCase()),
-      "full stack project",
-      "web development project",
-      "best developer bangladesh",
-      "mern stack project",
-      "react js project",
-      "next js project",
-      "node js project",
-      "hire developer",
-      "freelance developer",
-      "web application",
-      "software project",
-      "bangladesh developer project",
-      "custom web development",
-    ],
     authors: [
-      { name: "Moshiur Rahman DEAP" },
-      { name: "Moshiur Rahman" },
+      { name: "Moshiur Rahman DEAP", url: "https://moshiur.pro" },
+      { name: "Moshiur Rahman", url: "https://moshiur.pro" },
     ],
     creator: "Moshiur Rahman DEAP",
     publisher: "Moshiur Rahman DEAP",
     openGraph: {
-      title,
+      title: `${title} | Moshiur Rahman DEAP`,
       description,
       url,
       type: "article",
-      siteName: "Moshiur Rahman DEAP - Full Stack Developer",
+      siteName: "Moshiur Rahman DEAP — Full Stack Developer",
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${project.title} - Project by Moshiur Rahman DEAP`,
+          alt: `${project.title} — ${description}`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      site: "@moshiurrahman",
-      title,
+      site: "@__moshiur",
+      title: `${title} | Moshiur Rahman DEAP`,
       description,
       images: [ogImage],
-      creator: "@moshiurrahman",
+      creator: "@__moshiur",
     },
     alternates: {
       canonical: url,
@@ -121,40 +111,66 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
     notFound();
   }
 
+  const schemaImages = Array.from(
+    new Set(
+      [project.thumbnail?.url, ...project.screenshots].filter((u): u is string =>
+        Boolean(u)
+      )
+    )
+  );
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "@id": `https://moshiur.pro/projects/${slug}#project`,
-    name: project.title,
-    description: project.short_description,
-    image: project.screenshots.map((screenshot: string) => ({
-      "@type": "ImageObject",
-      url: screenshot,
-    })),
-    url: `https://moshiur.pro/projects/${slug}`,
-    author: {
-      "@type": "Person",
-      "@id": "https://moshiur.pro/#person",
-      name: "Moshiur Rahman DEAP",
-      alternateName: "Moshiur Rahman",
-      url: "https://moshiur.pro",
-    },
-    creator: {
-      "@type": "Person",
-      "@id": "https://moshiur.pro/#person",
-      name: "Moshiur Rahman DEAP",
-      alternateName: "Moshiur Rahman",
-    },
-    keywords: project.techStack.join(", ") + ", moshiur rahman, moshiur rahman deap, full stack developer bangladesh",
-    technologyUsed: project.techStack.map((tech: string) => ({
-      "@type": "Thing",
-      name: tech,
-    })),
-    featureList: project.features,
-    isPartOf: {
-      "@type": "WebSite",
-      "@id": "https://moshiur.pro/#website",
-    },
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `https://moshiur.pro/projects/${slug}#project`,
+        name: project.seoTitle?.trim() || project.title,
+        description: project.short_description,
+        image: schemaImages.map((imgUrl) => ({
+          "@type": "ImageObject",
+          url: imgUrl,
+        })),
+        url: `https://moshiur.pro/projects/${slug}`,
+        author: {
+          "@id": "https://moshiur.pro/#person",
+        },
+        creator: {
+          "@id": "https://moshiur.pro/#person",
+        },
+        technologyUsed: project.techStack.map((tech: string) => ({
+          "@type": "Thing",
+          name: tech,
+        })),
+        featureList: project.features,
+        isPartOf: {
+          "@id": "https://moshiur.pro/#website",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://moshiur.pro",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: "https://moshiur.pro/projects",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: `https://moshiur.pro/projects/${slug}`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

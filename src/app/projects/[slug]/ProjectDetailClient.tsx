@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import Link from "next/link";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Project, ProjectDocAsset } from "@/lib/projects";
 import {
   GitBranch,
@@ -18,6 +20,7 @@ import {
   Film,
   FileText,
   Eye,
+  Tag,
 } from "lucide-react";
 import { useHydrated } from "@/lib/use-hydrated";
 import DocumentPreviewModal, {
@@ -93,9 +96,10 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
   const liveLink = project.links.find((l) =>
     l.name.toLowerCase().includes("live")
   );
+  const heroHeadline = project.seoTitle?.trim() || project.title;
 
   return (
-    <div className="min-h-screen bg-background">
+    <article className="min-h-screen bg-background">
       {/* Back Navigation (placed below floating global Navbar to prevent overlap) */}
       <div className="pt-24 sm:pt-28 border-b border-foreground/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
@@ -106,27 +110,29 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             Back to Projects
           </Link>
-          <div className="flex items-center gap-2 text-sm text-foreground/40">
-            <span>Projects</span>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-foreground/40">
+            <Link href="/projects" className="hover:text-foreground transition-colors">
+              Projects
+            </Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-foreground/70">{project.title}</span>
-          </div>
+          </nav>
         </div>
       </div>
 
       {/* Hero Section */}
-      <div ref={heroRef} className="pt-10 pb-12 sm:pt-14 sm:pb-16">
+      <div ref={heroRef} className="pt-10 pb-10 sm:pt-14 sm:pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-item">
             <span className="text-xs font-semibold text-foreground/50 uppercase tracking-widest">
-              {project.techStack[0]} Project
+              {project.techStack[0]} Case Study
             </span>
           </div>
-          <h1 className="animate-item text-4xl sm:text-5xl lg:text-7xl font-black text-foreground mt-4 tracking-tight">
-            {project.title}
+          <h1 className="animate-item text-3xl sm:text-5xl lg:text-6xl font-black text-foreground mt-4 tracking-tight leading-[1.08] max-w-5xl">
+            {heroHeadline}
           </h1>
-          <p className="animate-item text-base sm:text-lg lg:text-xl text-foreground/70 mt-6 max-w-3xl leading-relaxed">
-            {project.description}
+          <p className="animate-item text-lg sm:text-xl lg:text-2xl text-foreground/75 mt-5 max-w-4xl leading-relaxed font-medium">
+            {project.short_description}
           </p>
 
           {/* Action Buttons */}
@@ -139,7 +145,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium text-sm hover:bg-foreground/90 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
-                Live Demo
+                Live Website
               </a>
             )}
             {githubLink && (
@@ -169,14 +175,14 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
         </div>
       </div>
 
-      {/* Demo Video Section */}
-      {project.video?.url && (
-        <div ref={videoRef} className="py-12 sm:py-16">
+      {/* Project Preview Thumbnail or Demo Video Section */}
+      {project.video?.url ? (
+        <div ref={videoRef} className="py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="animate-item flex items-center gap-3 mb-8">
+            <div className="animate-item flex items-center gap-3 mb-6">
               <Film className="w-5 h-5 text-foreground/60" />
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                Demo Video
+                {project.title} Demo Video
               </h2>
             </div>
             <div className="animate-item relative aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-foreground/10 bg-black">
@@ -191,6 +197,123 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             </div>
           </div>
         </div>
+      ) : project.thumbnail?.url ? (
+        <div ref={videoRef} className="py-8 sm:py-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="animate-item relative aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-foreground/10 bg-neutral-950">
+              <Image
+                src={project.thumbnail.url}
+                alt={`${project.title} — ${project.short_description}`}
+                fill
+                priority
+                className="object-contain"
+                sizes="(max-width: 1280px) 100vw, 1280px"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Project Overview & Architecture (Dynamic Markdown + Tables) */}
+      {project.description?.trim() && (
+        <div ref={contentRef} className="py-10 sm:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-5xl">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                h2: ({ children }) => (
+                  <h2 className="animate-item text-2xl sm:text-3xl font-bold text-foreground tracking-tight mt-10 mb-4 first:mt-0">
+                    {children}
+                  </h2>
+                ),
+                h3: ({ children }) => (
+                  <h3 className="animate-item text-xl sm:text-2xl font-semibold text-foreground mt-8 mb-3">
+                    {children}
+                  </h3>
+                ),
+                p: ({ children }) => (
+                  <p className="animate-item text-base sm:text-lg text-foreground/75 leading-relaxed mb-5">
+                    {children}
+                  </p>
+                ),
+                ul: ({ children }) => (
+                  <ul className="animate-item list-disc pl-6 space-y-2.5 mb-6 text-base sm:text-lg text-foreground/75">
+                    {children}
+                  </ul>
+                ),
+                ol: ({ children }) => (
+                  <ol className="animate-item list-decimal pl-6 space-y-2.5 mb-6 text-base sm:text-lg text-foreground/75">
+                    {children}
+                  </ol>
+                ),
+                li: ({ children }) => (
+                  <li className="leading-relaxed">{children}</li>
+                ),
+                strong: ({ children }) => (
+                  <strong className="font-semibold text-foreground">
+                    {children}
+                  </strong>
+                ),
+                code: ({ children }) => (
+                  <code className="px-1.5 py-0.5 rounded bg-foreground/[0.06] text-foreground font-mono text-sm">
+                    {children}
+                  </code>
+                ),
+                blockquote: ({ children }) => (
+                  <blockquote className="animate-item border-l-2 border-foreground/30 pl-4 italic text-foreground/70 my-6">
+                    {children}
+                  </blockquote>
+                ),
+                a: ({ href, children }) => (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 text-foreground hover:text-foreground/70 transition-colors"
+                  >
+                    {children}
+                  </a>
+                ),
+                table: ({ children }) => (
+                  <div className="animate-item my-8 overflow-x-auto rounded-xl border border-foreground/15 bg-foreground/[0.015]">
+                    <table className="w-full border-collapse text-left text-sm sm:text-base">
+                      {children}
+                    </table>
+                  </div>
+                ),
+                thead: ({ children }) => (
+                  <thead className="bg-foreground/[0.05] border-b border-foreground/15">
+                    {children}
+                  </thead>
+                ),
+                tbody: ({ children }) => (
+                  <tbody className="divide-y divide-foreground/10">
+                    {children}
+                  </tbody>
+                ),
+                tr: ({ children }) => (
+                  <tr className="hover:bg-foreground/[0.02] transition-colors">
+                    {children}
+                  </tr>
+                ),
+                th: ({ children }) => (
+                  <th className="px-4 py-3.5 font-semibold text-foreground whitespace-nowrap">
+                    {children}
+                  </th>
+                ),
+                td: ({ children }) => (
+                  <td className="px-4 py-3.5 text-foreground/75 align-top">
+                    {children}
+                  </td>
+                ),
+              }}
+            >
+              {project.description}
+            </ReactMarkdown>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Screenshots Gallery */}
@@ -198,19 +321,19 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
         <div ref={galleryRef} className="py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="animate-item text-2xl sm:text-3xl font-bold text-foreground mb-8">
-              Screenshots
+              {project.title} Screenshots
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {project.screenshots.map((screenshot, index) => (
                 <div
                   key={index}
-                  className="animate-item relative aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-foreground/10 bg-foreground/5 group"
+                  className="animate-item relative aspect-video rounded-xl sm:rounded-2xl overflow-hidden border border-foreground/10 bg-neutral-950"
                 >
                   <Image
                     src={screenshot}
-                    alt={`${project.title} screenshot ${index + 1}`}
+                    alt={`${project.title} interface preview ${index + 1}`}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-contain"
                     sizes="(max-width: 640px) 100vw, 50vw"
                   />
                 </div>
@@ -226,7 +349,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           <div className="animate-item flex items-center gap-3 mb-8">
             <Zap className="w-5 h-5 text-foreground/60" />
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-              Key Features
+              Key Features &amp; Capabilities
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -251,7 +374,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           <div className="animate-item flex items-center gap-3 mb-8">
             <Wrench className="w-5 h-5 text-foreground/60" />
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-              Challenges Faced
+              Technical Challenges &amp; Solutions
             </h2>
           </div>
           <div className="space-y-4">
@@ -273,12 +396,12 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
       </div>
 
       {/* Learnings Section */}
-      <div ref={learningsRef} className={`py-12 sm:py-16 ${project.files && project.files.length > 0 ? "" : "pb-24 sm:pb-32"}`}>
+      <div ref={learningsRef} className={`py-12 sm:py-16 ${project.files && project.files.length > 0 || project.seoKeywords && project.seoKeywords.length > 0 ? "" : "pb-24 sm:pb-32"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-item flex items-center gap-3 mb-8">
             <Lightbulb className="w-5 h-5 text-foreground/60" />
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-              What I Learned
+              Engineering Learnings &amp; Outcomes
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -299,7 +422,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
 
       {/* Additional Documents / Files Section */}
       {project.files && project.files.length > 0 && (
-        <div ref={docsRef} className="py-12 sm:py-16 pb-24 sm:pb-32">
+        <div ref={docsRef} className={`py-12 sm:py-16 ${project.seoKeywords && project.seoKeywords.length > 0 ? "" : "pb-24 sm:pb-32"}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="animate-item flex items-center gap-3 mb-8">
               <FileText className="w-5 h-5 text-foreground/60" />
@@ -339,10 +462,34 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
         </div>
       )}
 
+      {/* Solutions & Search Topics (Dynamic SEO Tags) */}
+      {project.seoKeywords && project.seoKeywords.length > 0 && (
+        <section className="py-12 sm:py-16 pb-24 sm:pb-32 border-t border-foreground/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3 mb-6">
+              <Tag className="w-5 h-5 text-foreground/60" />
+              <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+                Solutions &amp; Search Topics
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {project.seoKeywords.map((topic, index) => (
+                <span
+                  key={`${topic}-${index}`}
+                  className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-foreground/[0.03] text-foreground/75 border border-foreground/10"
+                >
+                  {topic}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <DocumentPreviewModal
         file={activeDoc}
         onClose={() => setActiveDoc(null)}
       />
-    </div>
+    </article>
   );
 }
