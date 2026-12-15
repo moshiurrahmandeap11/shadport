@@ -5,8 +5,9 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 
 export default function ShowreelVideo() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -41,14 +42,40 @@ export default function ShowreelVideo() {
     ["76vh", "100vh", "100vh"]
   );
 
-  // Autoplay video on mount
+  // Load video as a Blob URL so download managers (e.g. IDM) don't intercept .mp4 requests on page load
   useEffect(() => {
-    if (videoRef.current) {
+    let objectUrl: string | null = null;
+    const controller = new AbortController();
+
+    fetch("/video.mp4", { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load showreel video");
+        return res.blob();
+      })
+      .then((blob) => {
+        objectUrl = URL.createObjectURL(blob);
+        setVideoSrc(objectUrl);
+      })
+      .catch(() => {
+        // Ignore abort or network errors
+      });
+
+    return () => {
+      controller.abort();
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
+  }, []);
+
+  // Autoplay video once Blob URL is ready
+  useEffect(() => {
+    if (videoSrc && videoRef.current) {
       videoRef.current.play().catch(() => {
         setIsPlaying(false);
       });
     }
-  }, []);
+  }, [videoSrc]);
 
   const toggleSound = () => {
     if (!videoRef.current) return;
@@ -79,16 +106,19 @@ export default function ShowreelVideo() {
           className="relative bg-black rounded-none overflow-hidden shadow-2xl flex items-center justify-center will-change-[width,height] border border-black/10 dark:border-white/10"
         >
           {/* HTML5 Looping Video with object-contain to ensure zero content cropping */}
-          <video
-            ref={videoRef}
-            src="/video.mp4"
-            autoPlay
-            muted={isMuted}
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-contain select-none"
-          />
+          {videoSrc && (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+              controlsList="nodownload"
+              disablePictureInPicture
+              className="w-full h-full object-contain select-none"
+            />
+          )}
 
           {/* Floating Center Sound / Audio Toggle Button (Brand Appart style) */}
           <button
