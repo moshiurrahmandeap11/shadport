@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { getAdminAuthHeaders } from "./admin-context";
 
 export interface ProjectLink {
   name: string;
@@ -116,6 +117,7 @@ export function useCreateProject() {
     mutationFn: async (formData: FormData) => {
       const res = await fetch(`${API_BASE}/projects`, {
         method: "POST",
+        headers: getAdminAuthHeaders(),
         body: formData,
       });
       if (!res.ok) throw new Error("Failed to create project");
@@ -133,6 +135,7 @@ export function useUpdateProject() {
     mutationFn: async ({ slug, formData }: { slug: string; formData: FormData }) => {
       const res = await fetch(`${API_BASE}/projects/${slug}`, {
         method: "PUT",
+        headers: getAdminAuthHeaders(),
         body: formData,
       });
       if (!res.ok) throw new Error("Failed to update project");
@@ -151,6 +154,7 @@ export function useDeleteProject() {
     mutationFn: async (slug: string) => {
       const res = await fetch(`${API_BASE}/projects/${slug}`, {
         method: "DELETE",
+        headers: getAdminAuthHeaders(),
       });
       if (!res.ok) throw new Error("Failed to delete project");
       return res.json();
