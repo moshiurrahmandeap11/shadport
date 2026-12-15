@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { getAdminAuthHeaders } from "./admin-context";
 
 export interface Thumbnail {
   url: string;
@@ -331,6 +332,7 @@ export function useDeleteBlog() {
     mutationFn: async (id: string) => {
       const res = await fetch(`${API_BASE}/blogs/${id}`, {
         method: "DELETE",
+        headers: getAdminAuthHeaders(),
       });
       if (!res.ok) throw new Error("Failed to delete blog");
       return res.json();
@@ -347,6 +349,7 @@ export function useCreateBlog() {
     mutationFn: async (formData: FormData) => {
       const res = await fetch(`${API_BASE}/blogs`, {
         method: "POST",
+        headers: getAdminAuthHeaders(),
         body: formData,
       });
       if (!res.ok) throw new Error("Failed to create blog");
@@ -364,6 +367,7 @@ export function useUpdateBlog() {
     mutationFn: async ({ id, formData }: { id: string; formData: FormData }) => {
       const res = await fetch(`${API_BASE}/blogs/${id}`, {
         method: "PUT",
+        headers: getAdminAuthHeaders(),
         body: formData,
       });
       if (!res.ok) throw new Error("Failed to update blog");
