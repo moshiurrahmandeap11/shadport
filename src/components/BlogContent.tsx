@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import DOMPurify from "isomorphic-dompurify";
 import { Blog, formatDate, estimateReadTime } from "@/lib/blogs";
 import { ArrowLeft, Calendar, Clock, Eye, Share2, ArrowRight, FileDown } from "lucide-react";
 import toast from "react-hot-toast";
@@ -142,7 +143,11 @@ export default function BlogContent({ blog, relatedBlogs = [] }: BlogContentProp
             {/* Rich Text Body */}
             <div
               className="prose prose-base sm:prose-lg dark:prose-invert max-w-none blog-content rich-text-content"
-              dangerouslySetInnerHTML={{ __html: blog.content }}
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(blog.content, {
+                  ADD_ATTR: ["target", "rel"],
+                }),
+              }}
             />
 
             {/* Tags */}
