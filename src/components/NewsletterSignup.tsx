@@ -5,6 +5,9 @@ import { motion } from "framer-motion";
 import { Mail, ArrowRight, CheckCircle } from "lucide-react";
 import toast from "react-hot-toast";
 
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api";
+
 interface NewsletterSignupProps {
   variant?: "default" | "compact" | "footer";
 }
@@ -29,21 +32,29 @@ export default function NewsletterSignup({ variant = "default" }: NewsletterSign
 
     setIsSubmitting(true);
 
-    // Simulate API call - store in localStorage for now
-    await new Promise((resolve) => setTimeout(resolve, 800));
+    try {
+      const res = await fetch(`${API_BASE}/newsletter/subscribe`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+      });
 
-    const subscribers = JSON.parse(localStorage.getItem("newsletter_subscribers") || "[]");
-    if (subscribers.includes(email)) {
-      toast.error("You are already subscribed!");
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error(data.message || "Failed to subscribe");
+        return;
+      }
+
+      setIsSubscribed(true);
+      toast.success(data.message || "Successfully subscribed to the newsletter!");
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
       setIsSubmitting(false);
-      return;
     }
-
-    subscribers.push(email);
-    localStorage.setItem("newsletter_subscribers", JSON.stringify(subscribers));
-    setIsSubscribed(true);
-    toast.success("Successfully subscribed to the newsletter!");
-    setIsSubmitting(false);
   };
 
   if (isSubscribed) {
