@@ -20,38 +20,27 @@ interface AdminContextType {
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
-// Read from env vars (client-safe for email, server-only for password/secret)
-const ADMIN_EMAIL = clientEnv.ADMIN_EMAIL;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD_HASH || "#moshiurrahaT5";
-const JWT_SECRET = process.env.JWT_SECRET || "moshiur-admin-secret-key-2026";
-
+const API_BASE = clientEnv.API_BASE_URL;
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_DURATION = 5 * 60 * 1000; // 5 minutes
+const SESSION_STORAGE_KEY = "admin_session";
 
-function generateToken(email: string): string {
-  const header = btoa(JSON.stringify({ alg: "HS256", typ: "JWT" }));
-  const payload = btoa(
-    JSON.stringify({
-      email,
-      iat: Date.now(),
-      exp: Date.now() + 24 * 60 * 60 * 1000, // 24 hours
-    })
-  );
-  const signature = btoa(`${header}.${payload}.${JWT_SECRET}`);
-  return `${header}.${payload}.${signature}`;
-}
-
-function verifyToken(token: string): boolean {
+/**
+ * Returns Authorization headers for authenticated admin API requests.
+ */
+export function getAdminAuthHeaders(): HeadersInit {
+  if (typeof window === "undefined") return {};
   try {
-    const parts = token.split(".");
-    if (parts.length !== 3) return false;
-    const payload = JSON.parse(atob(parts[1]));
-    if (payload.exp < Date.now()) return false;
-    const expectedSignature = btoa(`${parts[0]}.${parts[1]}.${JWT_SECRET}`);
-    return parts[2] === expectedSignature;
+    const stored = localStorage.getItem(SESSION_STORAGE_KEY);
+    if (!stored) return {};
+    const session = JSON.parse(stored) as Partial<AdminUser>;
+    if (session?.token) {
+      return { Authorization: `Bearer ${session.token}` };
+    }
   } catch {
-    return false;
+    // Ignore malformed storage
   }
+  return {};
 }
 
 export function AdminProvider({ children }: { children: ReactNode }) {
@@ -67,52 +56,65 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    // Check lockout
-    const lockoutUntil = localStorage.getItem("admin_lockout_until");
-    if (lockoutUntil) {
-      const until = parseInt(lockoutUntil, 10);
-      const now = Date.now();
-      if (until > now) {
-        queueMicrotask(() => {
+    let cancelled = false;
+
+    const init = async () => {
+      // Check lockout
+      const lockoutUntil = localStorage.getItem("admin_lockout_until");
+      if (lockoutUntil) {
+        const until = parseInt(lockoutUntil, 10);
+        const now = Date.now();
+        if (until > now) {
           setIsLocked(true);
-
           setLockoutTimeLeft(Math.ceil((until - now) / 1000));
-        });
-
-      } else {
-        localStorage.removeItem("admin_lockout_until");
-        localStorage.removeItem("admin_attempts");
-      }
-    }
-
-    // Check session
-    const stored = localStorage.getItem("admin_session");
-    if (stored) {
-      try {
-        const session = JSON.parse(stored);
-        if (verifyToken(session.token)) {
-          queueMicrotask(() => {
-            setAdmin(session);
-          });
         } else {
-          localStorage.removeItem("admin_session");
+          localStorage.removeItem("admin_lockout_until");
+          localStorage.removeItem("admin_attempts");
         }
-      } catch {
-        localStorage.removeItem("admin_session");
       }
-    }
 
-    // Check stored attempts
-    const storedAttempts = localStorage.getItem("admin_attempts");
-    if (storedAttempts) {
-      queueMicrotask(() => {
+      // Check stored attempts
+      const storedAttempts = localStorage.getItem("admin_attempts");
+      if (storedAttempts) {
         setAttempts(parseInt(storedAttempts, 10));
-      });
-    }
+      }
 
-    queueMicrotask(() => {
-      setIsLoading(false);
-    });
+      // Verify stored JWT session against backend
+      const stored = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (stored) {
+        try {
+          const session = JSON.parse(stored) as AdminUser;
+          if (session?.token) {
+            const res = await fetch(`${API_BASE}/auth/verify`, {
+              headers: { Authorization: `Bearer ${session.token}` },
+            });
+            if (!cancelled) {
+              if (res.ok) {
+                setAdmin(session);
+              } else {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+              }
+            }
+          } else {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+          }
+        } catch {
+          if (!cancelled) {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+          }
+        }
+      }
+
+      if (!cancelled) {
+        setIsLoading(false);
+      }
+    };
+
+    init();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Countdown timer for lockout
@@ -139,18 +141,31 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string): Promise<boolean> => {
     if (isLocked) return false;
 
-    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-      const token = generateToken(email);
-      const session = { email, token };
-      if (typeof window !== "undefined") {
-        localStorage.setItem("admin_session", JSON.stringify(session));
-        localStorage.removeItem("admin_attempts");
-        localStorage.removeItem("admin_lockout_until");
+    try {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      if (res.ok) {
+        const json = await res.json();
+        const session: AdminUser = {
+          email: json.data.email,
+          token: json.data.token,
+        };
+        if (typeof window !== "undefined") {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+          localStorage.removeItem("admin_attempts");
+          localStorage.removeItem("admin_lockout_until");
+        }
+        setAdmin(session);
+        setAttempts(0);
+        setIsLocked(false);
+        return true;
       }
-      setAdmin(session);
-      setAttempts(0);
-      setIsLocked(false);
-      return true;
+    } catch {
+      // Network error handled as failed login
     }
 
     // Increment attempts
@@ -175,7 +190,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     if (typeof window !== "undefined") {
-      localStorage.removeItem("admin_session");
+      localStorage.removeItem(SESSION_STORAGE_KEY);
     }
     setAdmin(null);
   };
