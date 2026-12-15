@@ -7,10 +7,25 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**",
+        hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "cms.moshiur.pro",
+      },
+      {
+        protocol: "https",
+        hostname: "moshiur.pro",
+      },
+      {
+        protocol: "https",
+        hostname: "api.moshiur.pro",
+      },
+      {
+        protocol: "https",
+        hostname: "*.gravatar.com",
       },
     ],
-    unoptimized: true,
   },
   async redirects() {
     return [
