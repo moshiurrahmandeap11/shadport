@@ -11,8 +11,6 @@ const envSchema = z.object({
 
   // Admin Auth
   NEXT_PUBLIC_ADMIN_EMAIL: z.string().email().default("admin@moshiur.pro"),
-  ADMIN_PASSWORD_HASH: z.string().min(1).default("#moshiurrahaT5"),
-  JWT_SECRET: z.string().min(16).default("moshiur-admin-secret-key-2026"),
 
   // Booking / Resume
   NEXT_PUBLIC_BOOKING_URL: z.string().url().optional(),
@@ -34,8 +32,6 @@ export const env = envSchema.parse({
   NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
   NEXT_PUBLIC_WP_API_URL: process.env.NEXT_PUBLIC_WP_API_URL,
   NEXT_PUBLIC_ADMIN_EMAIL: process.env.NEXT_PUBLIC_ADMIN_EMAIL,
-  ADMIN_PASSWORD_HASH: process.env.ADMIN_PASSWORD_HASH,
-  JWT_SECRET: process.env.JWT_SECRET,
   NEXT_PUBLIC_BOOKING_URL: process.env.NEXT_PUBLIC_BOOKING_URL,
   NEXT_PUBLIC_RESUME_URL: process.env.NEXT_PUBLIC_RESUME_URL,
   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
