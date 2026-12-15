@@ -66,7 +66,7 @@ export interface BlogResponse {
 }
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api";
-const WP_API_ROOT = (process.env.NEXT_PUBLIC_WP_API_URL || "https://cms.moshiur.pro/wp-json").replace(/\/+$/, "");
+const WP_API_ROOT = (process.env.NEXT_PUBLIC_WP_API_URL || "https://blogs.moshiur.pro/wp-json").replace(/\/+$/, "");
 
 interface WPTerm {
   id: number;

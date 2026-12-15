@@ -44,6 +44,21 @@ const nextConfig: NextConfig = {
         destination: "https://moshiur.pro/:path*",
         permanent: true,
       },
+      {
+        source: "/blogs",
+        destination: "https://blogs.moshiur.pro",
+        permanent: true,
+      },
+      {
+        source: "/blogs/:path*",
+        destination: "https://blogs.moshiur.pro/:path*",
+        permanent: true,
+      },
+      {
+        source: "/feed.xml",
+        destination: "https://blogs.moshiur.pro/feed/",
+        permanent: true,
+      },
     ];
   },
 };

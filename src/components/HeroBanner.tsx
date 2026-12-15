@@ -106,7 +106,7 @@ export default function HeroBanner() {
     { id: "tech", label: "Tech Stack & Skills", icon: Layers, href: "#techstack", isExternal: false },
     { id: "process", label: "Work Process", icon: Workflow, href: "#workprocess", isExternal: false },
     { id: "about", label: "Why Choose Me", icon: Smile, href: "#about", isExternal: false },
-    { id: "blogs", label: "Blogs & Journal", icon: FileText, href: "/blogs", isExternal: true },
+    { id: "blogs", label: "Blogs & Journal", icon: FileText, href: "https://blogs.moshiur.pro", isExternal: true },
     { id: "contact", label: "Get in Touch", icon: Mail, href: "#contact", isExternal: false },
   ];
 
@@ -134,7 +134,7 @@ export default function HeroBanner() {
     { title: "Tech Stack +", href: "#techstack" },
     { title: "Work Process +", href: "#workprocess" },
     { title: "About Me", href: "#about" },
-    { title: "Journal & Blogs", href: "/blogs" },
+    { title: "Journal & Blogs", href: "https://blogs.moshiur.pro" },
     { title: "Contact Us", href: "#contact" },
   ];
 
@@ -143,7 +143,7 @@ export default function HeroBanner() {
     { title: "CLIENT TESTIMONIALS", href: "#testimonials" },
     { title: "FREQUENTLY ASKED (FAQ)", href: "/faq" },
     { title: "ADMIN CMS", href: "/admin/moshiur" },
-    { title: "RSS FEED", href: "/feed.xml" },
+    { title: "RSS FEED", href: "https://blogs.moshiur.pro/feed/" },
   ];
 
   const socialLinks = [
@@ -304,13 +304,13 @@ export default function HeroBanner() {
                 <ArrowUpRight className="w-4 h-4" />
               </a>
 
-              <Link
-                href="/blogs"
+              <a
+                href="https://blogs.moshiur.pro"
                 className="inline-flex items-center gap-1.5 h-12 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground/65 hover:text-foreground transition-colors"
               >
                 <span>Read Blogs</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+              </a>
             </motion.div>
 
             {/* Trust / Proof Strip */}

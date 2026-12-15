@@ -94,7 +94,7 @@ export default function NotFoundPage() {
             {[
               { label: "Home", href: "/" },
               { label: "Projects", href: "/projects" },
-              { label: "Blogs", href: "/blogs" },
+              { label: "Blogs", href: "https://blogs.moshiur.pro" },
               { label: "Contact", href: "/#contact" },
             ].map((link) => (
               <Link

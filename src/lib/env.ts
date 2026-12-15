@@ -7,7 +7,7 @@ import { z } from "zod";
 const envSchema = z.object({
   // API
   NEXT_PUBLIC_API_BASE_URL: z.string().url().default("http://localhost:8080/api"),
-  NEXT_PUBLIC_WP_API_URL: z.string().url().default("https://cms.moshiur.pro/wp-json"),
+  NEXT_PUBLIC_WP_API_URL: z.string().url().default("https://blogs.moshiur.pro/wp-json"),
 
   // Admin Auth
   NEXT_PUBLIC_ADMIN_EMAIL: z.string().email().default("admin@moshiur.pro"),

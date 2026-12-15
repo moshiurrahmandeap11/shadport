@@ -1,5 +1,4 @@
 import { fetchProjects, staticProjects } from "@/lib/projects";
-import { fetchAllBlogsForSeo } from "@/lib/blogs";
 
 export const revalidate = 60;
 
@@ -15,12 +14,6 @@ export default async function sitemap() {
     },
     {
       url: `${BASE_URL}/projects`,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/blogs`,
       lastModified: new Date(),
       changeFrequency: "daily" as const,
       priority: 0.9,
@@ -51,19 +44,5 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
-  // All Blog routes (all pages, using SEO slug when available)
-  let blogRoutes: { url: string; lastModified: Date; changeFrequency: "weekly"; priority: number }[] = [];
-  try {
-    const blogs = await fetchAllBlogsForSeo();
-    blogRoutes = blogs.map((blog) => ({
-      url: `${BASE_URL}/blogs/${blog.slug || blog._id}`,
-      lastModified: new Date(blog.updatedAt),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    }));
-  } catch {
-    // If fetching fails, return without blog routes
-  }
-
-  return [...routes, ...projectRoutes, ...blogRoutes];
+  return [...routes, ...projectRoutes];
 }
