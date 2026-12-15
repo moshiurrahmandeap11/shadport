@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { getAdminAuthHeaders } from "./admin-context";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api";
 
@@ -8,7 +9,9 @@ export function useContacts() {
   return useQuery({
     queryKey: ["contacts"],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/contacts`);
+      const res = await fetch(`${API_BASE}/contacts`, {
+        headers: getAdminAuthHeaders(),
+      });
       if (!res.ok) throw new Error("Failed to fetch contacts");
       return res.json();
     },
@@ -22,6 +25,7 @@ export function useMarkContactRead() {
     mutationFn: async (id: string) => {
       const res = await fetch(`${API_BASE}/contacts/${id}/read`, {
         method: "PATCH",
+        headers: getAdminAuthHeaders(),
       });
       if (!res.ok) throw new Error("Failed to mark as read");
       return res.json();
@@ -38,6 +42,7 @@ export function useDeleteContact() {
     mutationFn: async (id: string) => {
       const res = await fetch(`${API_BASE}/contacts/${id}`, {
         method: "DELETE",
+        headers: getAdminAuthHeaders(),
       });
       if (!res.ok) throw new Error("Failed to delete contact");
       return res.json();
