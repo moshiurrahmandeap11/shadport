@@ -66,7 +66,7 @@ export async function generateMetadata({
       description,
       url,
       type: "article",
-      siteName: "Moshiur Rahman DEAP — Full Stack Developer",
+      siteName: "Moshiur Rahman DEAP — Full Stack & AI Engineer",
       images: [
         {
           url: ogImage,

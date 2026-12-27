@@ -19,7 +19,7 @@ interface SeoConfig {
 export function createMetadata(config: SeoConfig): Metadata {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://moshiur.pro";
   const fullUrl = config.url ? `${siteUrl}${config.url}` : siteUrl;
-  const ogImage = config.image || `${siteUrl}/og_image.png`;
+  const ogImage = config.image || `${siteUrl}/opengraph-image`;
 
   return {
     title: config.title,
@@ -31,7 +31,7 @@ export function createMetadata(config: SeoConfig): Metadata {
       description: config.description,
       url: fullUrl,
       type: config.type || "website",
-      siteName: "Moshiur Rahman DEAP - Full Stack Developer",
+      siteName: "Moshiur Rahman DEAP — Full Stack & AI Engineer",
       images: [
         {
           url: ogImage,

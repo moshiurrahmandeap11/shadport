@@ -62,7 +62,7 @@ export default async function Image() {
             lineHeight: 1.4,
           }}
         >
-          Full Stack Developer | MERN Stack Expert | Best Developer in Bangladesh & Fiverr
+          Full Stack &amp; AI Engineer · Next.js, TypeScript, Node.js, PostgreSQL &amp; LLM
         </div>
         <div
           style={{
@@ -82,7 +82,7 @@ export default async function Image() {
               fontSize: "24px",
             }}
           >
-            React.js
+            Next.js
           </span>
           <span
             style={{
@@ -93,7 +93,7 @@ export default async function Image() {
               fontSize: "24px",
             }}
           >
-            Next.js
+            TypeScript
           </span>
           <span
             style={{
@@ -115,7 +115,18 @@ export default async function Image() {
               fontSize: "24px",
             }}
           >
-            MongoDB
+            PostgreSQL
+          </span>
+          <span
+            style={{
+              background: "rgba(255,255,255,0.1)",
+              padding: "12px 24px",
+              borderRadius: "30px",
+              color: "white",
+              fontSize: "24px",
+            }}
+          >
+            AI &amp; LLM
           </span>
         </div>
         <div

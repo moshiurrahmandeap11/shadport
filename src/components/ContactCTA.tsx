@@ -270,45 +270,55 @@ export default function ContactCTA() {
               </div>
             </div>
 
-            {/* Location & Share */}
+            {/* Location & Social Profiles */}
             <div>
               <h3 className="text-xs font-semibold text-foreground/70 uppercase tracking-wider mb-4">
                 Location
               </h3>
               <div className="flex items-start gap-2 text-sm text-foreground/60">
                 <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                <span>Based on Mymensingh, Bangladesh</span>
+                <span>Based in Dhaka, Bangladesh</span>
               </div>
-              <div className="mt-5 flex items-center gap-3 text-xs font-medium text-foreground/50">
-                <span className="uppercase tracking-wider text-foreground/70 font-semibold">Share:</span>
+              <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium text-foreground/50">
+                <span className="uppercase tracking-wider text-foreground/70 font-semibold">Profiles:</span>
                 <a
-                  href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmoshiur.pro"
+                  href="https://www.linkedin.com/in/moshiurrahmandeap"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Share on LinkedIn"
+                  rel="me noopener noreferrer"
+                  aria-label="Moshiur Rahman DEAP on LinkedIn"
                   className="hover:text-foreground transition-colors"
                 >
                   LinkedIn
                 </a>
                 <span>·</span>
                 <a
-                  href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmoshiur.pro&text=Moshiur%20Rahman%20DEAP%20-%20Full%20Stack%20Developer"
+                  href="https://github.com/moshiurrahmandeap11"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Share on X"
+                  rel="me noopener noreferrer"
+                  aria-label="Moshiur Rahman DEAP on GitHub"
+                  className="hover:text-foreground transition-colors"
+                >
+                  GitHub
+                </a>
+                <span>·</span>
+                <a
+                  href="https://x.com/__moshiur"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="Moshiur Rahman DEAP on X"
                   className="hover:text-foreground transition-colors"
                 >
                   X
                 </a>
                 <span>·</span>
                 <a
-                  href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmoshiur.pro"
+                  href="https://www.fiverr.com/moshiurrahman67"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Share on Facebook"
+                  rel="me noopener noreferrer"
+                  aria-label="Moshiur Rahman DEAP on Fiverr"
                   className="hover:text-foreground transition-colors"
                 >
-                  Facebook
+                  Fiverr
                 </a>
               </div>
             </div>

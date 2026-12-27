@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ProjectsPageClient from "./ProjectsPageClient";
 
 export const metadata: Metadata = {
-  title: "Projects | Moshiur Rahman DEAP — Full Stack Web & Software Developer",
+  title: "Projects | Moshiur Rahman DEAP — Full Stack & AI Engineer",
   description:
     "Explore real-world full stack web development, SaaS, e-commerce, and custom software projects built with Next.js, React, TypeScript, Node.js, Prisma, PostgreSQL, and MERN stack.",
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "custom software development portfolio",
   ],
   openGraph: {
-    title: "Projects | Moshiur Rahman DEAP — Full Stack Developer",
+    title: "Projects | Moshiur Rahman DEAP — Full Stack & AI Engineer",
     description:
       "Full stack web applications and custom software built with Next.js, TypeScript, Node.js, PostgreSQL, and MERN stack.",
     url: "https://moshiur.pro/projects",

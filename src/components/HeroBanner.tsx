@@ -21,7 +21,9 @@ import {
   ArrowRight,
   ArrowUpRight,
 } from "lucide-react";
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaXTwitter, FaInstagram, FaEnvelope } from "react-icons/fa6";
+import { SiFiverr } from "react-icons/si";
+import { staticProjects, useProjects } from "@/lib/projects";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api";
@@ -43,6 +45,9 @@ export default function HeroBanner() {
     },
     staleTime: 1000 * 60 * 10,
   });
+
+  const { data: projectsData } = useProjects();
+  const projectCount = projectsData?.data?.length || staticProjects.length;
 
   const avatarUrl = "/images/moshiur-portrait.jpg";
   const resumeUrl =
@@ -130,7 +135,7 @@ export default function HeroBanner() {
   };
 
   const menuNavLinks = [
-    { title: "Works", count: "10", href: "#works" },
+    { title: "Works", count: String(projectCount), href: "#works" },
     { title: "Tech Stack +", href: "#techstack" },
     { title: "Work Process +", href: "#workprocess" },
     { title: "About Me", href: "#about" },
@@ -148,7 +153,9 @@ export default function HeroBanner() {
 
   const socialLinks = [
     { name: "GitHub", icon: FaGithub, href: "https://github.com/moshiurrahmandeap11" },
-    { name: "LinkedIn", icon: FaLinkedin, href: "https://linkedin.com/in/moshiurrahmandeap" },
+    { name: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/in/moshiurrahmandeap" },
+    { name: "X", icon: FaXTwitter, href: "https://x.com/__moshiur" },
+    { name: "Fiverr", icon: SiFiverr, href: "https://www.fiverr.com/moshiurrahman67" },
     { name: "Instagram", icon: FaInstagram, href: "https://instagram.com/__moshiur.rahman.deap" },
     { name: "Email", icon: FaEnvelope, href: "mailto:contact@moshiur.pro" },
   ];
@@ -247,13 +254,16 @@ export default function HeroBanner() {
         <div className="relative z-20 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Editorial Headline + Dual CTA + Trust Strip */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            {/* Tight 3-Line Headline */}
+            {/* Tight Headline with prominent entity name */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
               className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-black tracking-tight leading-[1.03] text-foreground"
             >
+              <span className="block text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-foreground/60 mb-3">
+                Moshiur Rahman DEAP — Full Stack &amp; AI Engineer
+              </span>
               Building fast,
               <br />
               scalable web products
@@ -270,9 +280,9 @@ export default function HeroBanner() {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
               className="mt-5 text-base sm:text-lg text-foreground/70 max-w-xl leading-relaxed"
             >
-              Full-stack <strong className="font-semibold text-foreground">web developer</strong> &amp;{" "}
-              <strong className="font-semibold text-foreground">software engineer in Bangladesh</strong>—I&apos;m{" "}
-              <strong className="font-semibold text-foreground">Moshiur Rahman Deap</strong>,
+              <strong className="font-semibold text-foreground">Full Stack &amp; AI Engineer</strong> at{" "}
+              <strong className="font-semibold text-foreground">AviroSoft</strong> in Dhaka, Bangladesh—I&apos;m{" "}
+              <strong className="font-semibold text-foreground">Moshiur Rahman DEAP</strong>,
               building fast, scalable web products that ship reliably with{" "}
               <strong className="font-semibold text-foreground">Next.js</strong>, TypeScript, Node.js,
               PostgreSQL &amp; custom AI software.
@@ -344,7 +354,7 @@ export default function HeroBanner() {
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
                 <Image
                   src={avatarUrl}
-                  alt="Moshiur Rahman DEAP - Full Stack Developer"
+                  alt="Moshiur Rahman DEAP — Full Stack & AI Engineer"
                   fill
                   priority
                   className="object-cover object-top"
@@ -358,7 +368,7 @@ export default function HeroBanner() {
                     Moshiur Rahman DEAP
                   </p>
                   <p className="text-[11px] font-medium text-foreground/55 mt-0.5">
-                    Full Stack Software Developer
+                    Full Stack &amp; AI Engineer
                   </p>
                 </div>
                 <a
@@ -520,16 +530,16 @@ export default function HeroBanner() {
                 </div>
               </div>
 
-              {/* Bottom Social Icons (All 4 square buttons fully visible) */}
-              <div className="pt-3.5 border-t border-white/10 flex items-center gap-2.5">
+              {/* Bottom Social Icons */}
+              <div className="pt-3.5 border-t border-white/10 flex flex-wrap items-center gap-2.5">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
                     <a
                       key={social.name}
                       href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel={social.href.startsWith("mailto:") ? undefined : "me noopener noreferrer"}
                       className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-none bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
                       aria-label={social.name}
                     >

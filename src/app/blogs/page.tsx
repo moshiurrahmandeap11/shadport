@@ -3,9 +3,9 @@ import { fetchBlogs } from "@/lib/blogs";
 import BlogsPageClient from "./BlogsPageClient";
 
 export const metadata: Metadata = {
-  title: "Blogs | Moshiur Rahman DEAP - Full Stack Developer Insights & Tutorials",
+  title: "Blogs | Moshiur Rahman DEAP — Full Stack & AI Engineer",
   description:
-    "Read Moshiur Rahman DEAP's blog for web development insights, MERN Stack tutorials, React.js tips, Next.js guides, and full stack development best practices. Best developer in Bangladesh sharing knowledge on JavaScript, TypeScript, MongoDB, and modern web technologies.",
+    "Read Moshiur Rahman DEAP's blog for web development insights, MERN Stack tutorials, React.js tips, Next.js guides, and full stack development best practices on JavaScript, TypeScript, PostgreSQL, MongoDB, and modern web technologies.",
   keywords: [
     "moshiur rahman blog",
     "moshiur rahman deap blog",
@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     "javascript tutorials",
     "typescript guides",
     "mongodb tutorials",
+    "postgresql tutorials",
     "web developer blog bangladesh",
     "developer insights",
     "coding tutorials",
     "software engineering blog",
-    "best developer blog bangladesh",
     "full stack developer tutorials",
     "tailwind css tutorials",
     "express js guides",
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
     "backend development tutorials",
   ],
   openGraph: {
-    title: "Blogs | Moshiur Rahman DEAP - Full Stack Developer Insights",
+    title: "Blogs | Moshiur Rahman DEAP — Full Stack & AI Engineer",
     description:
-      "Web development insights, MERN Stack tutorials, React.js tips, and Next.js guides from Moshiur Rahman DEAP - Best developer in Bangladesh.",
+      "Web development insights, Next.js guides, TypeScript, PostgreSQL, and MERN Stack tutorials from Moshiur Rahman DEAP.",
     url: "https://moshiur.pro/blogs",
     type: "website",
-    siteName: "Moshiur Rahman DEAP - Full Stack Developer",
+    siteName: "Moshiur Rahman DEAP — Full Stack & AI Engineer",
     images: [
       {
-        url: "/og_image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Moshiur Rahman DEAP Blog - Web Development Insights",
@@ -47,12 +47,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@moshiurrahman",
-    title: "Blogs | Moshiur Rahman DEAP - Full Stack Developer Insights",
+    site: "@__moshiur",
+    title: "Blogs | Moshiur Rahman DEAP — Full Stack & AI Engineer",
     description:
-      "Web development insights, MERN Stack tutorials, React.js tips from Moshiur Rahman DEAP.",
-    images: ["/og_image.png"],
-    creator: "@moshiurrahman",
+      "Web development insights, Next.js guides, and full stack tutorials from Moshiur Rahman DEAP.",
+    images: ["/twitter-image"],
+    creator: "@__moshiur",
   },
   alternates: {
     canonical: "https://moshiur.pro/blogs",
@@ -100,7 +100,7 @@ export default async function BlogsPage() {
               "@id": "https://moshiur.pro/#person",
               name: "Moshiur Rahman DEAP",
               url: "https://moshiur.pro",
-              image: "https://moshiur.pro/og_image.png",
+              image: "https://moshiur.pro/images/moshiur-portrait.jpg",
             },
             author: {
               "@type": "Person",
@@ -109,7 +109,7 @@ export default async function BlogsPage() {
             },
             image: {
               "@type": "ImageObject",
-              url: "https://moshiur.pro/og_image.png",
+              url: "https://moshiur.pro/opengraph-image",
               width: 1200,
               height: 630,
             },
@@ -118,7 +118,7 @@ export default async function BlogsPage() {
               headline: blog.title,
               description: blog.description,
               url: `https://moshiur.pro/blogs/${blog.slug || blog._id}`,
-              image: blog.thumbnail?.url || "https://moshiur.pro/og_image.png",
+              image: blog.thumbnail?.url || "https://moshiur.pro/opengraph-image",
               datePublished: blog.createdAt,
               dateModified: blog.updatedAt,
               author: {

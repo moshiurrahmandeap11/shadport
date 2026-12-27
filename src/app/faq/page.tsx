@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { createMetadata, createFaqSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
-  title: "FAQ | Moshiur Rahman DEAP — Full Stack Web & Software Developer",
+  title: "FAQ | Moshiur Rahman DEAP — Full Stack & AI Engineer",
   description:
     "Frequently asked questions about hiring Moshiur Rahman DEAP as a freelance or remote full stack developer in Bangladesh—covering Next.js, TypeScript, Node.js, PostgreSQL, SEO, and project timelines.",
   keywords: [

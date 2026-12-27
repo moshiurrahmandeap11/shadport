@@ -170,7 +170,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         description: seoDescription,
         image: {
           "@type": "ImageObject",
-          url: blog.thumbnail?.url || `${SITE_URL}/og_image.png`,
+          url: blog.thumbnail?.url || `${SITE_URL}/opengraph-image`,
           width: 1200,
           height: 630,
         },

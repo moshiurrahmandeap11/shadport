@@ -22,11 +22,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://moshiur.pro"),
   title: {
-    default: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
+    default: "Moshiur Rahman DEAP | Full Stack & AI Engineer",
     template: "%s | Moshiur Rahman DEAP",
   },
   description:
-    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
+    "Moshiur Rahman DEAP is a Full Stack & AI Engineer at AviroSoft, based in Dhaka, Bangladesh—building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
   icons: {
     icon: "/favicon.ico",
     apple: "/profile.png",
@@ -34,14 +34,19 @@ export const metadata: Metadata = {
   keywords: [
     "moshiur rahman",
     "moshiur rahman deap",
-    "best developer in bangladesh",
-    "top full stack developer bangladesh",
-    "mern stack developer bangladesh",
-    "best developer on fiverr",
-    "best developer on linkedin",
-    "react js developer bangladesh",
+    "moshiur deap",
+    "avirosoft",
+    "full stack and ai engineer",
+    "full stack developer dhaka",
+    "full stack developer bangladesh",
     "next js developer bangladesh",
+    "react js developer bangladesh",
     "node js developer bangladesh",
+    "typescript developer",
+    "postgresql developer",
+    "prisma developer",
+    "ai & llm integration",
+    "mern stack developer bangladesh",
     "hire developer bangladesh",
     "freelance developer bangladesh",
     "web developer bangladesh",
@@ -50,14 +55,9 @@ export const metadata: Metadata = {
     "backend developer bangladesh",
     "mongodb developer",
     "express js developer",
-    "typescript developer",
     "tailwind css developer",
     "full stack web developer",
     "javascript developer bangladesh",
-    "best web developer in bangladesh",
-    "top rated developer fiverr",
-    "expert developer linkedin",
-    "professional developer bangladesh",
     "remote developer bangladesh",
     "full stack engineer bangladesh",
     "web application developer",
@@ -87,26 +87,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://moshiur.pro",
-    siteName: "Moshiur Rahman DEAP — Full Stack Developer",
-    title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
+    siteName: "Moshiur Rahman DEAP — Full Stack & AI Engineer",
+    title: "Moshiur Rahman DEAP | Full Stack & AI Engineer",
     description:
-      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
+      "Moshiur Rahman DEAP is a Full Stack & AI Engineer at AviroSoft, based in Dhaka, Bangladesh—building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
     images: [
       {
-        url: "/og_image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Moshiur Rahman DEAP - Full Stack Developer Portfolio",
+        alt: "Moshiur Rahman DEAP — Full Stack & AI Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@__moshiur",
-    title: "Moshiur Rahman DEAP | Full Stack Developer Bangladesh",
+    title: "Moshiur Rahman DEAP | Full Stack & AI Engineer",
     description:
-      "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
-    images: ["/og_image.png"],
+      "Moshiur Rahman DEAP is a Full Stack & AI Engineer at AviroSoft, based in Dhaka, Bangladesh—building Next.js, TypeScript, Node.js, PostgreSQL & AI apps.",
+    images: ["/twitter-image"],
     creator: "@__moshiur",
   },
   alternates: {
@@ -145,20 +145,27 @@ export default function RootLayout({
                   "@type": "Person",
                   "@id": "https://moshiur.pro/#person",
                   name: "Moshiur Rahman DEAP",
-                  alternateName: ["Moshiur Rahman", "Moshiur Rahman Developer", "Moshiur Rahman DEAP Developer"],
+                  alternateName: [
+                    "Moshiur Rahman Deap",
+                    "Moshiur Deap",
+                    "Moshiur Rahman",
+                  ],
                   url: "https://moshiur.pro",
-                  image: "https://moshiur.pro/og_image.png",
-                  jobTitle: "Full Stack Web & Software Developer",
+                  image: "https://moshiur.pro/images/moshiur-portrait.jpg",
+                  jobTitle: "Full Stack & AI Engineer",
                   description:
-                    "Moshiur Rahman DEAP is a Full Stack Web & Software Developer in Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and custom AI software.",
+                    "Moshiur Rahman DEAP is a Full Stack & AI Engineer at AviroSoft based in Dhaka, Bangladesh specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, and AI & LLM Integration.",
                   knowsAbout: [
-                    "React.js",
                     "Next.js",
+                    "React.js",
+                    "TypeScript",
                     "Node.js",
+                    "PostgreSQL",
+                    "Prisma",
                     "MongoDB",
                     "Express.js",
-                    "TypeScript",
                     "Tailwind CSS",
+                    "AI & LLM Integration",
                     "Full Stack Development",
                     "Web Development",
                     "MERN Stack",
@@ -171,12 +178,13 @@ export default function RootLayout({
                     "https://github.com/moshiurrahmandeap11",
                     "https://www.fiverr.com/moshiurrahman67",
                     "https://x.com/__moshiur",
+                    "https://instagram.com/__moshiur.rahman.deap",
                     "https://dev.to/moshiurrahmandeap",
                     "https://hashnode.com/@moshiurrahmandeap",
                   ],
                   worksFor: {
                     "@type": "Organization",
-                    name: "Independent Software Engineer",
+                    name: "AviroSoft",
                   },
                   address: {
                     "@type": "PostalAddress",
@@ -189,9 +197,9 @@ export default function RootLayout({
                   "@id": "https://moshiur.pro/#service",
                   name: "Moshiur Rahman DEAP — Web & Software Development",
                   url: "https://moshiur.pro",
-                  image: "https://moshiur.pro/og_image.png",
+                  image: "https://moshiur.pro/opengraph-image",
                   description:
-                    "Custom web application and software development services in Bangladesh and worldwide using Next.js, React, TypeScript, Node.js, and PostgreSQL.",
+                    "Custom web application and software development services in Bangladesh and worldwide using Next.js, React, TypeScript, Node.js, PostgreSQL, and AI.",
                   provider: {
                     "@id": "https://moshiur.pro/#person",
                   },
@@ -212,9 +220,9 @@ export default function RootLayout({
                   "@type": "WebSite",
                   "@id": "https://moshiur.pro/#website",
                   url: "https://moshiur.pro",
-                  name: "Moshiur Rahman DEAP — Full Stack Web & Software Developer",
+                  name: "Moshiur Rahman DEAP — Full Stack & AI Engineer",
                   description:
-                    "Portfolio and technical blog of Moshiur Rahman DEAP, a Full Stack Web & Software Developer in Bangladesh building Next.js, React, TypeScript, Node.js, and PostgreSQL applications.",
+                    "Portfolio and technical blog of Moshiur Rahman DEAP, a Full Stack & AI Engineer at AviroSoft based in Dhaka, Bangladesh building Next.js, React, TypeScript, Node.js, and PostgreSQL applications.",
                   publisher: {
                     "@id": "https://moshiur.pro/#person",
                   },
@@ -231,7 +239,7 @@ export default function RootLayout({
                   "@type": "WebPage",
                   "@id": "https://moshiur.pro/#webpage",
                   url: "https://moshiur.pro",
-                  name: "Moshiur Rahman DEAP | Best Full Stack Developer in Bangladesh",
+                  name: "Moshiur Rahman DEAP | Full Stack & AI Engineer",
                   isPartOf: {
                     "@id": "https://moshiur.pro/#website",
                   },
@@ -240,7 +248,7 @@ export default function RootLayout({
                   },
                   primaryImageOfPage: {
                     "@type": "ImageObject",
-                    url: "https://moshiur.pro/og_image.png",
+                    url: "https://moshiur.pro/opengraph-image",
                   },
                 },
               ],
@@ -259,14 +267,7 @@ export default function RootLayout({
               <Navbar />
             </HydrationGuard>
             <main id="main-content">
-              <PageTransition>
-                {children}
-                        <Script
-          src="https://api.labtoai.com/widget.js"
-          data-api-key="aiw_live_37164973bbf7d67b267e8dc7d9e9f0da58d97a3d5ad7478e"
-          strategy="afterInteractive"
-        />
-              </PageTransition>
+              <PageTransition>{children}</PageTransition>
             </main>
             <Toaster
               position="bottom-right"
@@ -296,6 +297,11 @@ export default function RootLayout({
             />
           </SmoothScroll>
         </Providers>
+        <Script
+          src="https://api.labtoai.com/widget.js"
+          data-api-key="aiw_live_37164973bbf7d67b267e8dc7d9e9f0da58d97a3d5ad7478e"
+          strategy="afterInteractive"
+        />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <Script
